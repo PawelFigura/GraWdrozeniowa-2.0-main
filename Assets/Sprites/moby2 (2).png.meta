@@ -1,0 +1,1313 @@
+fileFormatVersion: 2
+guid: 2e0713ee96165104392e91014c1297cd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1481836809210768787
+    second: moby2 (2)_0
+  - first:
+      213: 2288782777382380990
+    second: moby2 (2)_1
+  - first:
+      213: 7978771692844720073
+    second: moby2 (2)_2
+  - first:
+      213: 1035043363206032767
+    second: moby2 (2)_3
+  - first:
+      213: -1813839260426148248
+    second: moby2 (2)_4
+  - first:
+      213: 4817939564033644713
+    second: moby2 (2)_5
+  - first:
+      213: 4280240935469355800
+    second: moby2 (2)_6
+  - first:
+      213: -1427431680812240704
+    second: moby2 (2)_7
+  - first:
+      213: -383945649960428670
+    second: moby2 (2)_8
+  - first:
+      213: -4411117605398418994
+    second: moby2 (2)_9
+  - first:
+      213: 8285926212663112618
+    second: moby2 (2)_10
+  - first:
+      213: -5588858392074054930
+    second: moby2 (2)_11
+  - first:
+      213: -4842904786940336842
+    second: moby2 (2)_12
+  - first:
+      213: -7023590558728043988
+    second: moby2 (2)_13
+  - first:
+      213: 4909754428229242617
+    second: moby2 (2)_14
+  - first:
+      213: 2138518087195188645
+    second: moby2 (2)_15
+  - first:
+      213: 7454887983345197205
+    second: moby2 (2)_16
+  - first:
+      213: -8964945984430462500
+    second: moby2 (2)_17
+  - first:
+      213: -5476082252364546284
+    second: moby2 (2)_18
+  - first:
+      213: -3201626147222245156
+    second: moby2 (2)_19
+  - first:
+      213: -859053126073295511
+    second: moby2 (2)_20
+  - first:
+      213: 8817642263540978770
+    second: moby2 (2)_21
+  - first:
+      213: -4024336264266713305
+    second: moby2 (2)_22
+  - first:
+      213: 2402389267520453890
+    second: moby2 (2)_23
+  - first:
+      213: 2369713898483344528
+    second: moby2 (2)_24
+  - first:
+      213: -6381225650086438336
+    second: moby2 (2)_25
+  - first:
+      213: -2006608659916735982
+    second: moby2 (2)_26
+  - first:
+      213: -8553696438542939865
+    second: moby2 (2)_27
+  - first:
+      213: -1185630147920131480
+    second: moby2 (2)_28
+  - first:
+      213: -4225768118652767823
+    second: moby2 (2)_29
+  - first:
+      213: 7428024408356719396
+    second: moby2 (2)_30
+  - first:
+      213: -5311681652428973142
+    second: moby2 (2)_31
+  - first:
+      213: -3475580205804981253
+    second: moby2 (2)_32
+  - first:
+      213: 2322987277668021367
+    second: moby2 (2)_33
+  - first:
+      213: 1443235215164245715
+    second: moby2 (2)_34
+  - first:
+      213: -6439698201684728988
+    second: moby2 (2)_35
+  - first:
+      213: -1375495060504013516
+    second: moby2 (2)_36
+  - first:
+      213: -729516640599141597
+    second: moby2 (2)_37
+  - first:
+      213: -6599983286049557033
+    second: moby2 (2)_38
+  - first:
+      213: 325930181238381020
+    second: moby2 (2)_39
+  - first:
+      213: -2804757085162898518
+    second: moby2 (2)_40
+  - first:
+      213: 4528093326861771056
+    second: moby2 (2)_41
+  - first:
+      213: -2074219135714352305
+    second: moby2 (2)_42
+  - first:
+      213: -6075635959205929356
+    second: moby2 (2)_43
+  - first:
+      213: -6719055330033837081
+    second: moby2 (2)_44
+  - first:
+      213: -8877205379003613898
+    second: moby2 (2)_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moby2 (2)_0
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 636
+        width: 74
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d2b141aba809410800000000000000
+      internalID: 1481836809210768787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_1
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 637
+        width: 75
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5a8ed3fc363cf10800000000000000
+      internalID: 2288782777382380990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_2
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 637
+        width: 70
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf93ffc49a4abe60800000000000000
+      internalID: 7978771692844720073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_3
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 636
+        width: 68
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d650774763d5e00800000000000000
+      internalID: 1035043363206032767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_4
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 636
+        width: 72
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86664a28dc2f3d6e0800000000000000
+      internalID: -1813839260426148248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_5
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 637
+        width: 71
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a89687c182ccd240800000000000000
+      internalID: 4817939564033644713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_6
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 636
+        width: 70
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8139cbff378766b30800000000000000
+      internalID: 4280240935469355800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_7
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 637
+        width: 69
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c03c0cf27eb03ce0800000000000000
+      internalID: -1427431680812240704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_8
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 387
+        width: 86
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b5d013773fbaaf0800000000000000
+      internalID: -383945649960428670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_9
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 508
+        width: 92
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec961c3b8ef88c2c0800000000000000
+      internalID: -4411117605398418994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_10
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 387
+        width: 95
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3f1ec5df58df270800000000000000
+      internalID: 8285926212663112618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_11
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 501
+        width: 87
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2177847e26072b0800000000000000
+      internalID: -5588858392074054930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_12
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 509
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635e16d41cb8accb0800000000000000
+      internalID: -4842904786940336842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_13
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 511
+        width: 63
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c224a337991378e90800000000000000
+      internalID: -7023590558728043988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_14
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 513
+        width: 58
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe4105b3a3f22440800000000000000
+      internalID: 4909754428229242617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_15
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 510
+        width: 63
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad5405beda8dad10800000000000000
+      internalID: 2138518087195188645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_16
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 387
+        width: 67
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5906e978f15157760800000000000000
+      internalID: 7454887983345197205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_17
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 387
+        width: 69
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9257f102d169380800000000000000
+      internalID: -8964945984430462500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_18
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 386
+        width: 83
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f7dfa743c0104b0800000000000000
+      internalID: -5476082252364546284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_19
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 382
+        width: 84
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd037376bf98193d0800000000000000
+      internalID: -3201626147222245156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_20
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 259
+        width: 87
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d5639bbb70414f0800000000000000
+      internalID: -859053126073295511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_21
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 381
+        width: 81
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254d4dabbee8e5a70800000000000000
+      internalID: 8817642263540978770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_22
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 260
+        width: 121
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727f8af4d7fa628c0800000000000000
+      internalID: -4024336264266713305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_23
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 258
+        width: 119
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d74c67f40075120800000000000000
+      internalID: 2402389267520453890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_24
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 259
+        width: 121
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094e7624c3ae2e020800000000000000
+      internalID: 2369713898483344528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_25
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 259
+        width: 123
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a9cf694155177a0800000000000000
+      internalID: -6381225650086438336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_26
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 259
+        width: 91
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ab0762e081724e0800000000000000
+      internalID: -2006608659916735982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_27
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 260
+        width: 86
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729cf18986a2b4980800000000000000
+      internalID: -8553696438542939865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_28
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 260
+        width: 87
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a0a3689abcb8fe0800000000000000
+      internalID: -1185630147920131480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_29
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 129
+        width: 74
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1f780094e0b55c0800000000000000
+      internalID: -4225768118652767823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_30
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 130
+        width: 87
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b880318d4a51760800000000000000
+      internalID: 7428024408356719396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_31
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 3
+        width: 102
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabd20bfdad1946b0800000000000000
+      internalID: -5311681652428973142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_32
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 129
+        width: 77
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf37d9c973244cfc0800000000000000
+      internalID: -3475580205804981253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_33
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 151
+        width: 90
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774772f0f98ec3020800000000000000
+      internalID: 2322987277668021367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_34
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 130
+        width: 56
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6033718c6670410800000000000000
+      internalID: 1443235215164245715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_35
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 130
+        width: 90
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4632cd3ca9891a6a0800000000000000
+      internalID: -6439698201684728988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_36
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 151
+        width: 90
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4359a58b78249ece0800000000000000
+      internalID: -1375495060504013516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_37
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 130
+        width: 55
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3231a530b7c30e5f0800000000000000
+      internalID: -729516640599141597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_38
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 128
+        width: 88
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d530876b262864a0800000000000000
+      internalID: -6599983286049557033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_39
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 3
+        width: 92
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9da42e5cfe58400800000000000000
+      internalID: 325930181238381020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_40
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 0
+        width: 90
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabfa919a408319d0800000000000000
+      internalID: -2804757085162898518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_41
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 0
+        width: 94
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031a961d3e407de30800000000000000
+      internalID: 4528093326861771056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_42
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 3
+        width: 93
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f43ad6d8fa4e633e0800000000000000
+      internalID: -2074219135714352305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_43
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 3
+        width: 92
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ed0f209410faba0800000000000000
+      internalID: -6075635959205929356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_44
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 3
+        width: 93
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb5323c6ce11c2a0800000000000000
+      internalID: -6719055330033837081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moby2 (2)_45
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 2
+        width: 92
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d7d42cdb4ddc480800000000000000
+      internalID: -8877205379003613898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moby2 (2)_0: 1481836809210768787
+      moby2 (2)_1: 2288782777382380990
+      moby2 (2)_10: 8285926212663112618
+      moby2 (2)_11: -5588858392074054930
+      moby2 (2)_12: -4842904786940336842
+      moby2 (2)_13: -7023590558728043988
+      moby2 (2)_14: 4909754428229242617
+      moby2 (2)_15: 2138518087195188645
+      moby2 (2)_16: 7454887983345197205
+      moby2 (2)_17: -8964945984430462500
+      moby2 (2)_18: -5476082252364546284
+      moby2 (2)_19: -3201626147222245156
+      moby2 (2)_2: 7978771692844720073
+      moby2 (2)_20: -859053126073295511
+      moby2 (2)_21: 8817642263540978770
+      moby2 (2)_22: -4024336264266713305
+      moby2 (2)_23: 2402389267520453890
+      moby2 (2)_24: 2369713898483344528
+      moby2 (2)_25: -6381225650086438336
+      moby2 (2)_26: -2006608659916735982
+      moby2 (2)_27: -8553696438542939865
+      moby2 (2)_28: -1185630147920131480
+      moby2 (2)_29: -4225768118652767823
+      moby2 (2)_3: 1035043363206032767
+      moby2 (2)_30: 7428024408356719396
+      moby2 (2)_31: -5311681652428973142
+      moby2 (2)_32: -3475580205804981253
+      moby2 (2)_33: 2322987277668021367
+      moby2 (2)_34: 1443235215164245715
+      moby2 (2)_35: -6439698201684728988
+      moby2 (2)_36: -1375495060504013516
+      moby2 (2)_37: -729516640599141597
+      moby2 (2)_38: -6599983286049557033
+      moby2 (2)_39: 325930181238381020
+      moby2 (2)_4: -1813839260426148248
+      moby2 (2)_40: -2804757085162898518
+      moby2 (2)_41: 4528093326861771056
+      moby2 (2)_42: -2074219135714352305
+      moby2 (2)_43: -6075635959205929356
+      moby2 (2)_44: -6719055330033837081
+      moby2 (2)_45: -8877205379003613898
+      moby2 (2)_5: 4817939564033644713
+      moby2 (2)_6: 4280240935469355800
+      moby2 (2)_7: -1427431680812240704
+      moby2 (2)_8: -383945649960428670
+      moby2 (2)_9: -4411117605398418994
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

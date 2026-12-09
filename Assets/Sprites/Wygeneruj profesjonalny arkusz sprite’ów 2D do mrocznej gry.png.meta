@@ -1,0 +1,1313 @@
+fileFormatVersion: 2
+guid: f421e3b029a42c04b96826fe508b5b58
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3683496648345080271
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_0"
+  - first:
+      213: 3381608106688756184
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_1"
+  - first:
+      213: -2158694119403970466
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_2"
+  - first:
+      213: -6687188804507935523
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_3"
+  - first:
+      213: -4676549002747156463
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_4"
+  - first:
+      213: -4835722866084334615
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_5"
+  - first:
+      213: 1436897432737004050
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_6"
+  - first:
+      213: 6082042938187644840
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_7"
+  - first:
+      213: 8411776808193957949
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_8"
+  - first:
+      213: 526231732047897318
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_9"
+  - first:
+      213: -2737094211271296155
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_10"
+  - first:
+      213: -2492093728616639548
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_11"
+  - first:
+      213: 5154389060093711796
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_12"
+  - first:
+      213: 5895945221252361780
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_13"
+  - first:
+      213: 1226103738043061715
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_14"
+  - first:
+      213: 7275997886864284960
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_15"
+  - first:
+      213: -512936542059863385
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_16"
+  - first:
+      213: 7778867420329625425
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_17"
+  - first:
+      213: 1033710055583140451
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_18"
+  - first:
+      213: 7774500861478482646
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_19"
+  - first:
+      213: 8761912325147234812
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_20"
+  - first:
+      213: -5420497214773618739
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_21"
+  - first:
+      213: 6861578917867100268
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_22"
+  - first:
+      213: -8694616138423841775
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_23"
+  - first:
+      213: -6024048090628265837
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_24"
+  - first:
+      213: -2134058085979849301
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_25"
+  - first:
+      213: 177114521770789134
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_26"
+  - first:
+      213: -3198489817543615489
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_27"
+  - first:
+      213: 2084217852775827351
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_28"
+  - first:
+      213: 3098185190700537854
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_29"
+  - first:
+      213: -543631750783440485
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_30"
+  - first:
+      213: 7331104669969189009
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_31"
+  - first:
+      213: -3472523362937986828
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_32"
+  - first:
+      213: 8373409248558869622
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_33"
+  - first:
+      213: 570217521215450066
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_34"
+  - first:
+      213: 2139700899970668444
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_35"
+  - first:
+      213: 9189505573210804522
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_36"
+  - first:
+      213: -7409572652182930760
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_37"
+  - first:
+      213: 1332761409824270752
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_38"
+  - first:
+      213: -6953954925028069362
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_39"
+  - first:
+      213: 8663829248053450735
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_40"
+  - first:
+      213: 5343962713671627002
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_41"
+  - first:
+      213: 7293124053357869791
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_42"
+  - first:
+      213: -3154985213044739882
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_43"
+  - first:
+      213: 3764071067756405217
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_44"
+  - first:
+      213: -3461578301538282178
+    second: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_45"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_0"
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 636
+        width: 74
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc153f78fa86e1330800000000000000
+      internalID: 3683496648345080271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_1"
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 637
+        width: 75
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9b3c018a2edee20800000000000000
+      internalID: 3381608106688756184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_2"
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 637
+        width: 70
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50a33ab227ca02e0800000000000000
+      internalID: -2158694119403970466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_3"
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 636
+        width: 68
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddcd55966355233a0800000000000000
+      internalID: -6687188804507935523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_4"
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 636
+        width: 72
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1186c8c957f891fb0800000000000000
+      internalID: -4676549002747156463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_5"
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 637
+        width: 71
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e33fce8caf04ecb0800000000000000
+      internalID: -4835722866084334615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_6"
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 636
+        width: 70
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ab5f02a92e0f310800000000000000
+      internalID: 1436897432737004050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_7"
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 637
+        width: 69
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aff85704d1c76450800000000000000
+      internalID: 6082042938187644840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_8"
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 387
+        width: 86
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3025468072acb470800000000000000
+      internalID: 8411776808193957949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_9"
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 508
+        width: 92
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2e042e8fc8d4700800000000000000
+      internalID: 526231732047897318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_10"
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 387
+        width: 95
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b756c0153e30ad0800000000000000
+      internalID: -2737094211271296155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_11"
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 501
+        width: 87
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c393de15fd4a6dd0800000000000000
+      internalID: -2492093728616639548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_12"
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 509
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b59b018a81188740800000000000000
+      internalID: 5154389060093711796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_13"
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 511
+        width: 63
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43ea8efc0fa92d150800000000000000
+      internalID: 5895945221252361780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_14"
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 513
+        width: 58
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5d5d38adef30110800000000000000
+      internalID: 1226103738043061715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_15"
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 510
+        width: 63
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02dd909378989f460800000000000000
+      internalID: 7275997886864284960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_16"
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 387
+        width: 67
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a26432ceeea1e8f0800000000000000
+      internalID: -512936542059863385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_17"
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 387
+        width: 69
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1574b9f54b614fb60800000000000000
+      internalID: 7778867420329625425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_18"
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 386
+        width: 83
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a48c791d9785e00800000000000000
+      internalID: 1033710055583140451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_19"
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 382
+        width: 84
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2b46aa75394eb60800000000000000
+      internalID: 7774500861478482646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_20"
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 259
+        width: 87
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1948d46d0989970800000000000000
+      internalID: 8761912325147234812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_21"
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 381
+        width: 81
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc79c6f808686c4b0800000000000000
+      internalID: -5420497214773618739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_22"
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 260
+        width: 121
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6817cdeba9393f50800000000000000
+      internalID: 6861578917867100268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_23"
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 258
+        width: 119
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c4eda20b4865780800000000000000
+      internalID: -8694616138423841775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_24"
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 259
+        width: 121
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3986b38ad28466ca0800000000000000
+      internalID: -6024048090628265837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_25"
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 259
+        width: 123
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: badfe1f3a7d4262e0800000000000000
+      internalID: -2134058085979849301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_26"
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 259
+        width: 91
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0906ba18bc357200800000000000000
+      internalID: 177114521770789134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_27"
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 260
+        width: 86
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffbdb9f057eac93d0800000000000000
+      internalID: -3198489817543615489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_28"
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 260
+        width: 87
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7970b3d2811acec10800000000000000
+      internalID: 2084217852775827351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_29"
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 129
+        width: 74
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef7d41c1407fefa20800000000000000
+      internalID: 3098185190700537854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_30"
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 130
+        width: 87
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99eded8dc1a478f0800000000000000
+      internalID: -543631750783440485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_31"
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 3
+        width: 102
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19888b00bd05db560800000000000000
+      internalID: 7331104669969189009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_32"
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 129
+        width: 77
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f026dd466e1fcfc0800000000000000
+      internalID: -3472523362937986828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_33"
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 151
+        width: 90
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c625be853543470800000000000000
+      internalID: 8373409248558869622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_34"
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 130
+        width: 56
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db20cc70d1d9e700800000000000000
+      internalID: 570217521215450066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_35"
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 130
+        width: 90
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97d554c1aeb1bd10800000000000000
+      internalID: 2139700899970668444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_36"
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 151
+        width: 90
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21d3b871aea78f70800000000000000
+      internalID: 9189505573210804522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_37"
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 130
+        width: 55
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8baff213ee8eb2990800000000000000
+      internalID: -7409572652182930760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_38"
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 128
+        width: 88
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9ace2e07bee7210800000000000000
+      internalID: 1332761409824270752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_39"
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 3
+        width: 92
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00bf9dd6d69e7f90800000000000000
+      internalID: -6953954925028069362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_40"
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 0
+        width: 90
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe79dd45cca1c3870800000000000000
+      internalID: 8663829248053450735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_41"
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 0
+        width: 94
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0745946c1992a40800000000000000
+      internalID: 5343962713671627002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_42"
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 3
+        width: 93
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdab0479fa1663560800000000000000
+      internalID: 7293124053357869791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_43"
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 3
+        width: 92
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0bbd02aad3734d0800000000000000
+      internalID: -3154985213044739882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_44"
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 3
+        width: 93
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e122f671baac3430800000000000000
+      internalID: 3764071067756405217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_45"
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 2
+        width: 92
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e355c9effd006ffc0800000000000000
+      internalID: -3461578301538282178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_0": 3683496648345080271
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_1": 3381608106688756184
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_10": -2737094211271296155
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_11": -2492093728616639548
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_12": 5154389060093711796
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_13": 5895945221252361780
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_14": 1226103738043061715
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_15": 7275997886864284960
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_16": -512936542059863385
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_17": 7778867420329625425
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_18": 1033710055583140451
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_19": 7774500861478482646
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_2": -2158694119403970466
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_20": 8761912325147234812
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_21": -5420497214773618739
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_22": 6861578917867100268
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_23": -8694616138423841775
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_24": -6024048090628265837
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_25": -2134058085979849301
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_26": 177114521770789134
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_27": -3198489817543615489
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_28": 2084217852775827351
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_29": 3098185190700537854
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_3": -6687188804507935523
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_30": -543631750783440485
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_31": 7331104669969189009
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_32": -3472523362937986828
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_33": 8373409248558869622
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_34": 570217521215450066
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_35": 2139700899970668444
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_36": 9189505573210804522
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_37": -7409572652182930760
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_38": 1332761409824270752
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_39": -6953954925028069362
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_4": -4676549002747156463
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_40": 8663829248053450735
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_41": 5343962713671627002
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_42": 7293124053357869791
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_43": -3154985213044739882
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_44": 3764071067756405217
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_45": -3461578301538282178
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_5": -4835722866084334615
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_6": 1436897432737004050
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_7": 6082042938187644840
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_8": 8411776808193957949
+      "Wygeneruj profesjonalny arkusz sprite\u2019\xF3w 2D do mrocznej gry_9": 526231732047897318
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
