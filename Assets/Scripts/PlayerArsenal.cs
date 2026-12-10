@@ -12,6 +12,7 @@ public class PlayerArsenal : MonoBehaviour
 
     private static Sprite pulseSprite;
     private static readonly Dictionary<WeaponType, WeaponDefinition> Registry = new Dictionary<WeaponType, WeaponDefinition>();
+    public const string EvolvedBowName = "Splitwood Bow";
 
     /// <summary>(broń, pozycja, kierunek) - pod muzzle flash, SFX, shake.</summary>
     public static event System.Action<WeaponType, Vector2, Vector2> WeaponFired;
@@ -31,6 +32,7 @@ public class PlayerArsenal : MonoBehaviour
         public WeaponDefinition Def;
         public int Level;
         public float Cooldown;
+        public bool Evolved;
     }
 
     [Header("Definitions")]
@@ -50,7 +52,7 @@ public class PlayerArsenal : MonoBehaviour
     private readonly Collider2D[] aimHits = new Collider2D[64];
     private readonly Collider2D[] auraHits = new Collider2D[128];
     private readonly HashSet<Health> auraVictims = new HashSet<Health>();
-    private readonly HashSet<int> playerIgnoredProjectiles = new HashSet<int>();
+    private readonly HashSet<EntityId> playerIgnoredProjectiles = new HashSet<EntityId>();
     private readonly Dictionary<WeaponType, WeaponState> weapons = new Dictionary<WeaponType, WeaponState>();
     private readonly List<WeaponType> weaponOrder = new List<WeaponType>();
 
@@ -185,6 +187,28 @@ public class PlayerArsenal : MonoBehaviour
         return HasWeapon(weapon) && GetWeaponLevel(weapon) < GetMaxLevel(weapon);
     }
 
+    public bool CanEvolveBow =>
+        playerStats != null && playerStats.GetPassiveRank(PassiveType.HeavyDraw) >= 2 &&
+        weapons.TryGetValue(WeaponType.Bow, out WeaponState bow) && bow.Level >= bow.Def.MaxLevel && !bow.Evolved;
+
+    public void EvolveBow()
+    {
+        if (!CanEvolveBow)
+        {
+            return;
+        }
+
+        weapons[WeaponType.Bow].Evolved = true;
+        WeaponsChanged?.Invoke();
+    }
+
+    public string GetEquippedDisplayName(WeaponType weapon)
+    {
+        return weapons.TryGetValue(weapon, out WeaponState state) && state.Evolved
+            ? EvolvedBowName
+            : GetDisplayName(weapon);
+    }
+
     public bool AddOrUpgradeWeapon(WeaponType weapon, int levels = 1)
     {
         if (!weapons.TryGetValue(weapon, out WeaponState state))
@@ -282,6 +306,12 @@ public class PlayerArsenal : MonoBehaviour
 
         WeaponDefinition def = state.Def;
         WeaponLevelStats s = def.Evaluate(state.Level);
+        if (state.Evolved)
+        {
+            s.projectiles++;
+            s.pierce++;
+        }
+
         int count = s.projectiles + (def.UsesProjectileCountBonus ? playerStats.ProjectileCountBonus : 0);
 
         state.Cooldown = GetCooldown(def, s);
@@ -415,7 +445,7 @@ public class PlayerArsenal : MonoBehaviour
             return;
         }
 
-        if (playerCollider != null && playerIgnoredProjectiles.Add(projectile.GetInstanceID()))
+        if (playerCollider != null && playerIgnoredProjectiles.Add(projectile.GetEntityId()))
         {
             Collider2D projectileCollider = projectile.GetComponent<Collider2D>();
             if (projectileCollider != null)

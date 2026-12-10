@@ -60,10 +60,12 @@ public class EnemyFollow : MonoBehaviour
     private Vector2 cachedSeparation;
 
     private int stepCounter;
+    private int updatePhase;
     private int facingSide; // 0 = nie ustawiono, 1 = prawo, -1 = lewo
 
     private void Awake()
     {
+        updatePhase = GetEntityId().GetHashCode() & 1;
         rb = GetComponent<Rigidbody2D>();
         ConfigureBody();
         sideSign = Random.value < 0.5f ? -1f : 1f;
@@ -210,7 +212,7 @@ public class EnemyFollow : MonoBehaviour
         }
 
         // sonda co drugi krok FixedUpdate (rozłożona w czasie między wrogami)
-        if (((stepCounter + GetInstanceID()) & 1) == 0)
+        if ((stepCounter & 1) == updatePhase)
         {
             ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
             filter.SetLayerMask(SpawnPointValidator.ObstacleMask);
@@ -322,7 +324,7 @@ public class EnemyFollow : MonoBehaviour
     private Vector2 GetSeparation(Vector2 pos)
     {
         // przeliczamy co 2. krok (rozłożone między wrogami), pomiędzy używamy wartości z cache
-        if (((stepCounter + GetInstanceID()) & 1) == 0)
+        if ((stepCounter & 1) == updatePhase)
         {
             Vector2 push = Vector2.zero;
             float radius = Mathf.Max(0.1f, separationRadius);

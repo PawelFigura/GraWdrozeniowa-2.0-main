@@ -9,11 +9,9 @@ using UnityEditor;
 
 public class PlayerHudController : MonoBehaviour
 {
-    private static readonly Color AccentColor = new Color(0.86f, 0.43f, 0.18f, 1f);
-    private static readonly Color AccentPressedColor = new Color(0.68f, 0.29f, 0.11f, 1f);
-    private static readonly Color PanelOverlay = new Color(0.03f, 0.02f, 0.02f, 0.9f);
+    private Color panelOverlay;
     private static readonly Color CardColor = new Color(0.28f, 0.23f, 0.18f, 0.95f);
-    private static readonly Color TextColor = new Color(0.97f, 0.91f, 0.82f, 1f);
+    private static readonly Color TextColor = GameUiStyle.Paper;
 
     private struct LoadoutSlot
     {
@@ -24,12 +22,24 @@ public class PlayerHudController : MonoBehaviour
 
     private Canvas canvas;
     private TextMeshProUGUI levelText;
+    private TextMeshProUGUI hpValue;
     private TextMeshProUGUI timerText;
     private TextMeshProUGUI coinsValueText;
     private RectTransform hpFillRect;
     private RectTransform xpFillRect;
     private Button[] levelUpButtons;
-    private TextMeshProUGUI[] levelUpOptions;
+    internal struct UpgradeCard
+    {
+        public string Category, Title, Description;
+        public UpgradeEmblem.Symbol Symbol;
+        public int Rank, MaxRank;
+    }
+
+    private struct CardLabels
+    {
+        public TextMeshProUGUI Category, Title, Description, Rank;
+    }
+    private CardLabels[] levelUpOptions;
     private GameObject levelUpPanel;
     private GameObject gameOverPanel;
     private TextMeshProUGUI gameOverText;
@@ -40,7 +50,6 @@ public class PlayerHudController : MonoBehaviour
     private LoadoutSlot[] weaponSlots;
     private LoadoutSlot[] passiveSlots;
     private bool initialized;
-    [SerializeField] private Sprite pauseIconSprite;
     [SerializeField] private Sprite coinHudSprite;
 
     public void Initialize()
@@ -52,6 +61,7 @@ public class PlayerHudController : MonoBehaviour
 
         TryAssignEditorAssets();
         EnsureCanvas();
+        panelOverlay = MetaProgressService.GetSettingsCopy().highContrast ? GameUiStyle.Ink : Color.clear;
         BuildHud();
         BuildLevelUpPanel();
         BuildChestPanel();
@@ -113,6 +123,7 @@ public class PlayerHudController : MonoBehaviour
 
     public void SetHp(int currentHp, int maxHp)
     {
+        if (hpValue != null) hpValue.text = "HP  " + currentHp + " / " + maxHp;
         SetBarFill(hpFillRect, maxHp <= 0 ? 0f : (float)currentHp / maxHp);
     }
 
@@ -121,9 +132,9 @@ public class PlayerHudController : MonoBehaviour
         SetBarFill(xpFillRect, requiredXp <= 0f ? 0f : currentXp / requiredXp);
     }
 
-    public void SetRunTime(float runTime)
+    public void SetRunTime(float runTime, bool countdown = false)
     {
-        int totalSeconds = Mathf.FloorToInt(runTime);
+        int totalSeconds = countdown ? Mathf.CeilToInt(runTime) : Mathf.FloorToInt(runTime);
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;
         string formatted = minutes.ToString("00") + ":" + seconds.ToString("00");
@@ -149,6 +160,7 @@ public class PlayerHudController : MonoBehaviour
         if (pausePanel != null)
         {
             pausePanel.SetActive(true);
+            GameUiStyle.Focus(pausePanel.transform.Find("PauseResumeButton").GetComponent<Button>());
         }
     }
 
@@ -160,7 +172,7 @@ public class PlayerHudController : MonoBehaviour
         }
     }
 
-    public void ShowLevelUp(string[] options)
+    internal void ShowLevelUp(UpgradeCard[] options)
     {
         if (levelUpPanel == null)
         {
@@ -175,11 +187,23 @@ public class PlayerHudController : MonoBehaviour
             if (enabled)
             {
                 int optionIndex = i;
-                levelUpOptions[i].text = options[i];
+                var choice = options[i];
+                var labels = levelUpOptions[i];
+                labels.Category.text = choice.Category;
+                labels.Title.text = choice.Title;
+                labels.Description.text = choice.Description;
+                labels.Rank.text = choice.Rank == 1 ? "New  ·  Rank 1 / " + choice.MaxRank
+                    : "Rank " + (choice.Rank - 1) + " to " + choice.Rank + " / " + choice.MaxRank;
+                var tile = levelUpButtons[i].transform;
+                GameUiStyle.Center((RectTransform)tile,
+                    new Vector2((i - (Mathf.Min(options.Length, levelUpButtons.Length) - 1) * .5f) * 296f, -12f),
+                    new Vector2(280f, 372f));
+                UpgradeEmblem.Place(tile, choice.Symbol, new Vector2(0f, 74f), 76f);
                 levelUpButtons[i].onClick.RemoveAllListeners();
                 levelUpButtons[i].onClick.AddListener(() => GameManager.Instance?.SelectUpgradeOption(optionIndex));
             }
         }
+        if (options.Length > 0) GameUiStyle.Focus(levelUpButtons[0]);
     }
 
     public void HideLevelUp()
@@ -199,6 +223,7 @@ public class PlayerHudController : MonoBehaviour
 
         chestText.text = message;
         chestPanel.SetActive(true);
+        GameUiStyle.Focus(chestPanel.transform.Find("ChestContinueButton").GetComponent<Button>());
     }
 
     public void HideChestReward()
@@ -209,15 +234,22 @@ public class PlayerHudController : MonoBehaviour
         }
     }
 
-    public void ShowGameOver(int score, int level, int reward)
+    public void ShowRunResult(int score, int level, int reward, float runTime, bool survived)
     {
         if (gameOverPanel == null)
         {
             return;
         }
 
-        gameOverText.text = "GAME OVER\n\nFinal Level: " + level + "\nKills: " + score + "\nReward: +" + reward + " coins";
+        int seconds = Mathf.FloorToInt(runTime);
+        string title = survived ? "SURVIVED" : "GAME OVER";
+        string duration = (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
+        string headingColor = survived ? "#E7BD6F" : "#E98078";
+        gameOverText.text = "<color=" + headingColor + "><b>" + title + "</b></color>\n"
+            + "<size=70%>" + duration + "   /   Level " + level + "   /   " + score + " kills</size>"
+            + "\n<size=75%>+" + reward + " coins</size>";
         gameOverPanel.SetActive(true);
+        GameUiStyle.Focus(gameOverPanel.transform.Find("RestartButton").GetComponent<Button>());
     }
 
     private void EnsureCanvas()
@@ -232,31 +264,35 @@ public class PlayerHudController : MonoBehaviour
             canvasObject.AddComponent<GraphicRaycaster>();
         }
 
+        GameUiStyle.SetupCanvas(canvas.GetComponent<CanvasScaler>() ?? canvas.gameObject.AddComponent<CanvasScaler>());
+
         if (FindAnyObjectByType<EventSystem>() == null)
         {
             GameObject eventSystemObject = new GameObject("EventSystem");
             eventSystemObject.AddComponent<EventSystem>();
             eventSystemObject.AddComponent<InputSystemUIInputModule>();
         }
+        GameUiStyle.EnableMenuInput(FindAnyObjectByType<EventSystem>());
     }
 
     private void BuildHud()
     {
-        levelText = FindOrCreateText("LevelHud", new Vector2(0f, 30f), new Vector2(240f, 42f), 30f, TextAlignmentOptions.Center, HudAnchor.BottomCenter);
-        timerText = FindOrCreateText("RunTimerHud", new Vector2(0f, -18f), new Vector2(180f, 40f), 32f, TextAlignmentOptions.Center, HudAnchor.TopCenter);
+        levelText = FindOrCreateText("LevelHud", new Vector2(0f, 14f), new Vector2(240f, 36f), 24f, TextAlignmentOptions.Center, HudAnchor.BottomCenter);
+        timerText = FindOrCreateText("RunTimerHud", new Vector2(0f, -16f), new Vector2(144f, 52f), 30f, TextAlignmentOptions.Center, HudAnchor.TopCenter);
+        hpValue = FindOrCreateText("HpValueHud", new Vector2(32f, -5f), new Vector2(208f, 27f), 19f, TextAlignmentOptions.Left, HudAnchor.TopLeft);
         HideLegacyObject("CoinsLabelHud");
-        CreateHudInlineIcon("CoinsHudIcon", new Vector2(24f, -22f), new Vector2(30f, 30f), coinHudSprite, HudAnchor.TopLeft);
-        coinsValueText = FindOrCreateText("CoinsValueHud", new Vector2(62f, -24f), new Vector2(120f, 36f), 28f, TextAlignmentOptions.Left, HudAnchor.TopLeft);
+        CreateHudInlineIcon("CoinsHudIcon", new Vector2(32f, -58f), new Vector2(26f, 26f), coinHudSprite, HudAnchor.TopLeft);
+        coinsValueText = FindOrCreateText("CoinsValueHud", new Vector2(68f, -56f), new Vector2(160f, 32f), 22f, TextAlignmentOptions.Left, HudAnchor.TopLeft);
 
         CreateAnchoredBar(
             "HpBar",
             new Vector2(0f, 1f),
             new Vector2(0f, 1f),
             new Vector2(0f, 1f),
-            new Vector2(24f, -20f),
-            new Vector2(320f, 24f),
-            new Color(0.12f, 0.06f, 0.06f, 0.98f),
-            new Color(0.96f, 0.18f, 0.24f, 1f),
+            new Vector2(32f, -32f),
+            new Vector2(208f, 16f),
+            Color.clear,
+            new Color32(225, 96, 93, 255),
             out hpFillRect
         );
 
@@ -266,13 +302,18 @@ public class PlayerHudController : MonoBehaviour
             new Vector2(1f, 0f),
             new Vector2(0.5f, 0f),
             new Vector2(0f, 0f),
-            new Vector2(0f, 24f),
-            new Color(0.06f, 0.09f, 0.14f, 0.98f),
-            new Color(0.15f, 0.8f, 1f, 1f),
+            new Vector2(0f, 12f),
+            Color.clear,
+            new Color32(90, 195, 175, 255),
             out xpFillRect
         );
 
-        CreateHudIconButton(canvas.transform, "PauseHudButton", new Vector2(-26f, -24f), 72f, pauseIconSprite, "II", () => PauseMenu.Instance?.TogglePause(), HudAnchor.TopRight);
+        foreach (var label in new[] { levelText, timerText, hpValue, coinsValueText })
+        {
+            label.outlineColor = Color.black;
+            label.outlineWidth = .24f;
+        }
+        BuildPauseButton();
 
         HideLegacyText("LifeText");
         HideLegacyText("ScoreText");
@@ -281,16 +322,30 @@ public class PlayerHudController : MonoBehaviour
 
     private void BuildLevelUpPanel()
     {
-        levelUpPanel = CreatePanel("LevelUpPanel", new Vector2(0.5f, 0.5f), new Vector2(900f, 560f), PanelOverlay, true);
-        CreateChildText(levelUpPanel.transform, "LevelUpTitle", new Vector2(0f, 210f), new Vector2(760f, 60f), 42f, "LEVEL UP", TextAlignmentOptions.Center);
+        levelUpPanel = CreatePanel("LevelUpPanel", new Vector2(0.5f, 0.5f), new Vector2(900f, 560f), panelOverlay, true);
+        CreateChildText(levelUpPanel.transform, "LevelUpTitle", new Vector2(0f, 210f), new Vector2(760f, 60f), 42f, "Choose a run upgrade", TextAlignmentOptions.Center);
 
         levelUpButtons = new Button[3];
-        levelUpOptions = new TextMeshProUGUI[3];
-        for (int i = 0; i < 3; i++)
+        levelUpOptions = new CardLabels[3];
+        for (int i = 0; i < levelUpButtons.Length; i++)
         {
-            Button button = CreateButton(levelUpPanel.transform, "OptionCard" + i, new Vector2(0f, 90f - i * 130f), new Vector2(720f, 94f), "", null, HudAnchor.Center, true);
+            Button button = CreateButton(levelUpPanel.transform, "OptionCard" + i, Vector2.zero,
+                new Vector2(280f, 372f), "", null, HudAnchor.Center);
+            var tile = button.transform;
+            var title = tile.Find(button.name + "_Text").GetComponent<TextMeshProUGUI>();
+            GameUiStyle.Center(title.rectTransform, new Vector2(0f, -4f), new Vector2(246f, 68f));
+            title.fontSize = 29f;
+            var category = CreateChildText(tile, "Category", new Vector2(0f, 148f), new Vector2(240f, 32f),
+                17f, "", TextAlignmentOptions.Center);
+            category.color = GameUiStyle.Muted;
+            category.characterSpacing = 6f;
+            var description = CreateChildText(tile, "Effect", new Vector2(0f, -84f), new Vector2(242f, 90f),
+                21f, "", TextAlignmentOptions.Center);
+            var rank = CreateChildText(tile, "Rank", new Vector2(0f, -153f), new Vector2(242f, 36f),
+                19f, "", TextAlignmentOptions.Center);
+            rank.color = GameUiStyle.Gold;
             levelUpButtons[i] = button;
-            levelUpOptions[i] = button.GetComponentInChildren<TextMeshProUGUI>();
+            levelUpOptions[i] = new CardLabels { Category = category, Title = title, Description = description, Rank = rank };
         }
 
         levelUpPanel.SetActive(false);
@@ -298,24 +353,25 @@ public class PlayerHudController : MonoBehaviour
 
     private void BuildChestPanel()
     {
-        chestPanel = CreatePanel("ChestPanel", new Vector2(0.5f, 0.5f), new Vector2(720f, 260f), PanelOverlay, true);
-        chestText = CreateChildText(chestPanel.transform, "ChestText", new Vector2(0f, 28f), new Vector2(640f, 150f), 30f, "", TextAlignmentOptions.Center);
-        CreateButton(chestPanel.transform, "ChestContinueButton", new Vector2(0f, -78f), new Vector2(220f, 56f), "Continue", () => GameManager.Instance?.ContinueChestReward(), HudAnchor.Center, true);
+        chestPanel = CreatePanel("ChestPanel", new Vector2(0.5f, 0.5f), new Vector2(720f, 354f), panelOverlay, true);
+        CreateChildText(chestPanel.transform, "ChestHeader", new Vector2(0f, 118f), new Vector2(620f, 52f), 36f, "CHEST REWARD", TextAlignmentOptions.Center).color = GameUiStyle.Gold;
+        chestText = CreateChildText(chestPanel.transform, "ChestText", new Vector2(0f, 10f), new Vector2(640f, 144f), 26f, "", TextAlignmentOptions.Center);
+        CreateButton(chestPanel.transform, "ChestContinueButton", new Vector2(0f, -116f), new Vector2(220f, 56f), "Continue", () => GameManager.Instance?.ContinueChestReward(), HudAnchor.Center);
         chestPanel.SetActive(false);
     }
 
     private void BuildGameOverPanel()
     {
-        gameOverPanel = CreatePanel("GameOverPanel", new Vector2(0.5f, 0.5f), new Vector2(760f, 360f), new Color(0.42f, 0.04f, 0.07f, 0.78f), true);
+        gameOverPanel = CreatePanel("GameOverPanel", new Vector2(0.5f, 0.5f), new Vector2(760f, 360f), panelOverlay, true);
         gameOverText = CreateChildText(gameOverPanel.transform, "GameOverText", new Vector2(0f, 44f), new Vector2(660f, 200f), 34f, "", TextAlignmentOptions.Center);
-        CreateButton(gameOverPanel.transform, "RestartButton", new Vector2(-130f, -112f), new Vector2(220f, 60f), "Restart", () => GameManager.Instance?.RestartFromUi(), HudAnchor.Center, true);
-        CreateButton(gameOverPanel.transform, "MainMenuButton", new Vector2(130f, -112f), new Vector2(220f, 60f), "Main Menu", () => GameManager.Instance?.LoadMainMenuFromUi(), HudAnchor.Center, true);
+        CreateButton(gameOverPanel.transform, "RestartButton", new Vector2(-130f, -112f), new Vector2(220f, 60f), "Restart", () => GameManager.Instance?.RestartFromUi(), HudAnchor.Center);
+        CreateButton(gameOverPanel.transform, "MainMenuButton", new Vector2(130f, -112f), new Vector2(220f, 60f), "Main Menu", () => GameManager.Instance?.LoadMainMenuFromUi(), HudAnchor.Center);
         gameOverPanel.SetActive(false);
     }
 
     private void BuildPausePanel()
     {
-        pausePanel = CreatePanel("PausePanel", new Vector2(0.5f, 0.5f), new Vector2(560f, 340f), PanelOverlay, true);
+        pausePanel = CreatePanel("PausePanel", new Vector2(0.5f, 0.5f), new Vector2(560f, 340f), panelOverlay, true);
         pauseHeaderText = CreateChildText(pausePanel.transform, "PauseHeader", new Vector2(0f, 88f), new Vector2(320f, 64f), 40f, "Paused", TextAlignmentOptions.Center);
 
         HidePausePanelElement("WeaponsTitle");
@@ -327,8 +383,8 @@ public class PlayerHudController : MonoBehaviour
         weaponSlots = new LoadoutSlot[0];
         passiveSlots = new LoadoutSlot[0];
 
-        CreateButton(pausePanel.transform, "PauseResumeButton", new Vector2(0f, -8f), new Vector2(240f, 58f), "Resume", () => PauseMenu.Instance?.Resume(), HudAnchor.Center, true);
-        CreateButton(pausePanel.transform, "PauseMenuButton", new Vector2(0f, -88f), new Vector2(240f, 58f), "Main Menu", () => PauseMenu.Instance?.LoadMainMenu(), HudAnchor.Center, true);
+        CreateButton(pausePanel.transform, "PauseResumeButton", new Vector2(0f, -8f), new Vector2(240f, 58f), "Resume", () => PauseMenu.Instance?.Resume(), HudAnchor.Center);
+        CreateButton(pausePanel.transform, "PauseMenuButton", new Vector2(0f, -88f), new Vector2(240f, 58f), "Main Menu", () => PauseMenu.Instance?.LoadMainMenu(), HudAnchor.Center);
         pausePanel.SetActive(false);
     }
 
@@ -428,27 +484,21 @@ public class PlayerHudController : MonoBehaviour
         out RectTransform fillRect)
     {
         GameObject root = FindChildByName(canvas.transform, name);
-        bool createdRoot = root == null;
         if (root == null)
         {
-            root = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Outline));
+            root = new GameObject(name, typeof(RectTransform), typeof(Image));
         }
 
         RectTransform rootRect = root.GetComponent<RectTransform>();
         rootRect.SetParent(canvas.transform, false);
-        if (createdRoot)
-        {
-            rootRect.anchorMin = anchorMin;
-            rootRect.anchorMax = anchorMax;
-            rootRect.pivot = pivot;
-            rootRect.anchoredPosition = anchoredPosition;
-            rootRect.sizeDelta = sizeDelta;
-        }
+        rootRect.anchorMin = anchorMin;
+        rootRect.anchorMax = anchorMax;
+        rootRect.pivot = pivot;
+        rootRect.anchoredPosition = anchoredPosition;
+        rootRect.sizeDelta = sizeDelta;
 
         root.GetComponent<Image>().color = backgroundColor;
-        Outline outline = root.GetComponent<Outline>();
-        outline.effectColor = new Color(0f, 0f, 0f, 0.8f);
-        outline.effectDistance = new Vector2(2f, -2f);
+        if (root.TryGetComponent(out Outline outline)) outline.enabled = false;
 
         GameObject fill = FindChildByName(root.transform, name + "_Fill");
         bool createdFill = fill == null;
@@ -491,6 +541,9 @@ public class PlayerHudController : MonoBehaviour
         {
             RectTransform existingRect = existing.rectTransform;
             existingRect.SetParent(canvas.transform, false);
+            ApplyAnchor(existingRect, anchor);
+            existingRect.anchoredPosition = anchoredPosition;
+            existingRect.sizeDelta = size;
             existing.fontSize = fontSize;
             existing.alignment = alignment;
             existing.color = TextColor;
@@ -515,7 +568,6 @@ public class PlayerHudController : MonoBehaviour
     private TextMeshProUGUI CreateChildText(Transform parent, string name, Vector2 anchoredPosition, Vector2 size, float fontSize, string textValue, TextAlignmentOptions alignment)
     {
         GameObject textObject = FindChildByName(parent, name);
-        bool created = textObject == null;
         if (textObject == null)
         {
             textObject = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -523,14 +575,7 @@ public class PlayerHudController : MonoBehaviour
 
         RectTransform rect = textObject.GetComponent<RectTransform>();
         rect.SetParent(parent, false);
-        if (created)
-        {
-            rect.anchorMin = new Vector2(0.5f, 0.5f);
-            rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = anchoredPosition;
-            rect.sizeDelta = size;
-        }
+        GameUiStyle.Center(rect, anchoredPosition, size);
 
         TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
         text.fontSize = fontSize;
@@ -543,7 +588,6 @@ public class PlayerHudController : MonoBehaviour
     private GameObject CreatePanel(string name, Vector2 anchor, Vector2 size, Color color, bool outlined = false)
     {
         GameObject panel = FindChildByName(canvas.transform, name);
-        bool created = panel == null;
         if (panel == null)
         {
             panel = new GameObject(name, typeof(RectTransform), typeof(Image));
@@ -551,32 +595,23 @@ public class PlayerHudController : MonoBehaviour
 
         RectTransform rect = panel.GetComponent<RectTransform>();
         rect.SetParent(canvas.transform, false);
-        if (created)
-        {
-            rect.anchorMin = anchor;
-            rect.anchorMax = anchor;
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = size;
-        }
+        rect.anchorMin = anchor;
+        rect.anchorMax = anchor;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = size;
 
         panel.GetComponent<Image>().color = color;
         if (outlined)
         {
-            AddOrUpdateOutline(panel, new Color(0.41f, 0.22f, 0.1f, 0.8f), new Vector2(4f, -4f));
+            GameUiStyle.Surface(panel, color);
         }
         return panel;
     }
 
     private Button CreateButton(Transform parent, string name, Vector2 anchoredPosition, Vector2 size, string label, UnityEngine.Events.UnityAction onClick, HudAnchor anchor)
     {
-        return CreateButton(parent, name, anchoredPosition, size, label, onClick, anchor, false);
-    }
-
-    private Button CreateButton(Transform parent, string name, Vector2 anchoredPosition, Vector2 size, string label, UnityEngine.Events.UnityAction onClick, HudAnchor anchor, bool menuStyle)
-    {
         GameObject buttonObject = FindChildByName(parent, name);
-        bool created = buttonObject == null;
         if (buttonObject == null)
         {
             buttonObject = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
@@ -584,34 +619,11 @@ public class PlayerHudController : MonoBehaviour
 
         RectTransform rect = buttonObject.GetComponent<RectTransform>();
         rect.SetParent(parent, false);
-        if (created)
-        {
-            ApplyAnchor(rect, anchor);
-            rect.anchoredPosition = anchoredPosition;
-            rect.sizeDelta = size;
-        }
-
-        Image image = buttonObject.GetComponent<Image>();
-        if (menuStyle)
-        {
-            image.color = AccentColor;
-            image.sprite = null;
-            image.type = Image.Type.Simple;
-            AddOrUpdateOutline(buttonObject, new Color(0.45f, 0.24f, 0.11f, 0.8f), new Vector2(3f, -3f));
-        }
-        else
-        {
-            image.color = new Color(0.18f, 0.18f, 0.22f, 1f);
-        }
+        ApplyAnchor(rect, anchor);
+        rect.anchoredPosition = anchoredPosition;
+        rect.sizeDelta = size;
 
         Button button = buttonObject.GetComponent<Button>();
-        ColorBlock colors = button.colors;
-        colors.normalColor = Color.white;
-        colors.highlightedColor = new Color(1f, 0.95f, 0.8f, 1f);
-        colors.pressedColor = menuStyle ? AccentPressedColor : new Color(0.82f, 0.82f, 0.82f, 1f);
-        colors.selectedColor = colors.highlightedColor;
-        button.colors = colors;
-
         button.onClick.RemoveAllListeners();
         if (onClick != null)
         {
@@ -630,71 +642,29 @@ public class PlayerHudController : MonoBehaviour
             existingLabel.alignment = TextAlignmentOptions.Center;
         }
 
-        existingLabel.color = menuStyle ? new Color(0.13f, 0.09f, 0.06f, 1f) : TextColor;
+        GameUiStyle.Center(existingLabel.rectTransform, Vector2.zero, new Vector2(size.x - 32f, size.y - 8f));
+        GameUiStyle.Action(button, name == "PauseResumeButton" || name == "ChestContinueButton" || name == "RestartButton", 24f);
         return button;
     }
 
-    private Button CreateHudIconButton(Transform parent, string name, Vector2 anchoredPosition, float size, Sprite iconSprite, string fallbackLabel, UnityEngine.Events.UnityAction onClick, HudAnchor anchor)
+    private void BuildPauseButton()
     {
-        Button button = CreateButton(parent, name, anchoredPosition, new Vector2(size, size), "", onClick, anchor, true);
-        TextMeshProUGUI label = FindTextByName(name + "_Text");
-        if (label != null)
+        const string name = "PauseHudButton";
+        Button button = CreateButton(canvas.transform, name, new Vector2(-20f, -18f),
+            new Vector2(62f, 62f), "", () => PauseMenu.Instance?.TogglePause(), HudAnchor.TopRight);
+        // Escape opens pause during play. Modal navigation stays on the visible choices.
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        foreach (string suffix in new[] { "_Text", "_Icon", "_Fallback" })
         {
-            label.gameObject.SetActive(false);
+            var old = button.transform.Find(name + suffix);
+            if (old != null) old.gameObject.SetActive(false);
         }
-
-        GameObject iconObject = FindChildByName(button.transform, name + "_Icon");
-        bool created = iconObject == null;
-        if (iconObject == null)
-        {
-            iconObject = new GameObject(name + "_Icon", typeof(RectTransform), typeof(Image));
-        }
-
-        RectTransform iconRect = iconObject.GetComponent<RectTransform>();
-        iconRect.SetParent(button.transform, false);
-        if (created)
-        {
-            iconRect.anchorMin = new Vector2(0.5f, 0.5f);
-            iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-            iconRect.pivot = new Vector2(0.5f, 0.5f);
-            iconRect.anchoredPosition = Vector2.zero;
-            iconRect.sizeDelta = new Vector2(34f, 34f);
-        }
-
-        Image iconImage = iconObject.GetComponent<Image>();
-        if (iconSprite != null)
-        {
-            iconImage.sprite = iconSprite;
-            iconImage.color = TextColor;
-            iconImage.preserveAspect = true;
-            iconImage.enabled = true;
-
-            TextMeshProUGUI fallbackText = FindTextByName(name + "_Fallback");
-            if (fallbackText != null)
-            {
-                fallbackText.gameObject.SetActive(false);
-            }
-        }
-        else
-        {
-            iconImage.enabled = false;
-            TextMeshProUGUI fallback = FindTextByName(name + "_Fallback");
-            if (fallback == null || fallback.transform.parent != button.transform)
-            {
-                fallback = CreateChildText(button.transform, name + "_Fallback", Vector2.zero, new Vector2(size - 12f, size - 12f), 28f, fallbackLabel, TextAlignmentOptions.Center);
-            }
-
-            fallback.color = TextColor;
-            fallback.gameObject.SetActive(true);
-        }
-
-        return button;
+        UpgradeEmblem.Place(button.transform, UpgradeEmblem.Symbol.Pause, Vector2.zero, 34f);
     }
 
     private Image CreateHudInlineIcon(string name, Vector2 anchoredPosition, Vector2 size, Sprite iconSprite, HudAnchor anchor)
     {
         GameObject iconObject = FindChildByName(canvas.transform, name);
-        bool created = iconObject == null;
         if (iconObject == null)
         {
             iconObject = new GameObject(name, typeof(RectTransform), typeof(Image));
@@ -702,12 +672,9 @@ public class PlayerHudController : MonoBehaviour
 
         RectTransform rect = iconObject.GetComponent<RectTransform>();
         rect.SetParent(canvas.transform, false);
-        if (created)
-        {
-            ApplyAnchor(rect, anchor);
-            rect.anchoredPosition = anchoredPosition;
-            rect.sizeDelta = size;
-        }
+        ApplyAnchor(rect, anchor);
+        rect.anchoredPosition = anchoredPosition;
+        rect.sizeDelta = size;
 
         Image image = iconObject.GetComponent<Image>();
         image.sprite = iconSprite;
@@ -810,15 +777,6 @@ public class PlayerHudController : MonoBehaviour
     private void TryAssignEditorAssets()
     {
 #if UNITY_EDITOR
-        if (pauseIconSprite == null)
-        {
-            pauseIconSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/icons/pause.png");
-            if (pauseIconSprite != null)
-            {
-                EditorUtility.SetDirty(this);
-            }
-        }
-
         if (coinHudSprite == null)
         {
             coinHudSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/coin/coin10.png");

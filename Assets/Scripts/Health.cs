@@ -5,7 +5,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     // ---------- Statyczny cache Collider2D -> Health ----------
-    private static readonly Dictionary<int, Health> colliderCache = new Dictionary<int, Health>(256);
+    private static readonly Dictionary<EntityId, Health> colliderCache = new Dictionary<EntityId, Health>(256);
 
     /// <summary>Globalne zdarzenia (np. dla mostka do GameManagera, UI, floating damage, SFX).</summary>
     public static event Action<Health, int, bool> AnyDamaged;   // (health, amount, isCrit)
@@ -31,7 +31,7 @@ public class Health : MonoBehaviour
             return false;
         }
 
-        int id = col.GetInstanceID();
+        EntityId id = col.GetEntityId();
         if (colliderCache.TryGetValue(id, out health) && health != null)
         {
             return true;
@@ -51,6 +51,7 @@ public class Health : MonoBehaviour
     // ---------- Dane (nazwy pól zachowane, więc prefaby się nie zepsują) ----------
     [SerializeField] private int maxHp = 5;
     [SerializeField] private int currentHp;
+    [SerializeField, Min(0f)] private float playerHitGraceSeconds;
 
     [Header("Enemy Rewards")]
     [SerializeField] private int experienceReward = 1;
@@ -83,6 +84,7 @@ public class Health : MonoBehaviour
     private Collider2D[] colliders;
     private bool isPlayer;
     private bool isDead;
+    private float nextPlayerHitTime;
 
     private void Awake()
     {
@@ -112,7 +114,7 @@ public class Health : MonoBehaviour
         {
             if (colliders[i] != null)
             {
-                colliderCache[colliders[i].GetInstanceID()] = this;
+                colliderCache[colliders[i].GetEntityId()] = this;
             }
         }
     }
@@ -128,7 +130,7 @@ public class Health : MonoBehaviour
         {
             if (colliders[i] != null)
             {
-                colliderCache.Remove(colliders[i].GetInstanceID());
+                colliderCache.Remove(colliders[i].GetEntityId());
             }
         }
     }
@@ -157,9 +159,19 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damage, bool isCrit)
     {
-        if (isDead || damage <= 0 || currentHp <= 0)
+        TryTakeDamage(damage, isCrit);
+    }
+
+    public bool TryTakeDamage(int damage, bool isCrit = false)
+    {
+        if (isDead || damage <= 0 || currentHp <= 0 || (isPlayer && Time.time < nextPlayerHitTime))
         {
-            return;
+            return false;
+        }
+
+        if (isPlayer)
+        {
+            nextPlayerHitTime = Time.time + playerHitGraceSeconds;
         }
 
         currentHp = Mathf.Max(0, currentHp - damage);
@@ -173,6 +185,8 @@ public class Health : MonoBehaviour
         {
             Die();
         }
+
+        return true;
     }
 
     public void SetMaxHp(int newMaxHp, int healAmount = 0)

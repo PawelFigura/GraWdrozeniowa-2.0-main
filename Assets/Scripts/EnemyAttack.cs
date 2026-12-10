@@ -84,7 +84,11 @@ public class EnemyAttack : MonoBehaviour
             return;
         }
 
-        playerHealth.TakeDamage(damage);
+        if (!playerHealth.TryTakeDamage(damage))
+        {
+            return;
+        }
+
         if (enemyFollow != null && playerTransform != null)
         {
             enemyFollow.ApplyContactKnockback(playerTransform.position, knockbackForce);

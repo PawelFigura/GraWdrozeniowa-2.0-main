@@ -113,7 +113,7 @@ public class CombatJuice : MonoBehaviour
 
     private readonly Stack<DamageNumber> freeNumbers = new Stack<DamageNumber>();
     private readonly List<DamageNumber> activeNumbers = new List<DamageNumber>();
-    private readonly Dictionary<int, DamageNumber> numberByTarget = new Dictionary<int, DamageNumber>();
+    private readonly Dictionary<EntityId, DamageNumber> numberByTarget = new Dictionary<EntityId, DamageNumber>();
 
     private bool hitStopActive;
     private float hitStopEndTime;
@@ -524,7 +524,7 @@ public class CombatJuice : MonoBehaviour
             return;
         }
 
-        int id = health.GetInstanceID();
+        EntityId id = health.GetEntityId();
         float fontSize = baseFontSize * sizeMul * fxScale;
 
         if (!heal

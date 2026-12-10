@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 #if UNITY_EDITOR
@@ -41,9 +42,12 @@ public class MainMenuHubController : MonoBehaviour
     private Slider musicSlider;
     private Slider sfxSlider;
     private Toggle fullscreenToggle;
+    private Toggle contrastToggle;
+    private Button mainReturnButton;
     private bool resetArmed;
     private AudioSource musicSource;
-    private bool layoutCreatedThisPass;
+    private AudioSource effectsSource;
+    private float nextVolumePreviewTime;
 
     private void Awake()
     {
@@ -57,26 +61,35 @@ public class MainMenuHubController : MonoBehaviour
         TryAssignEditorMusic();
         EnsureLayoutExists();
         CacheReferences();
-        if (layoutCreatedThisPass)
-        {
-            NormalizeExistingLayout();
-        }
+        NormalizeExistingLayout();
         WireButtons();
+        ConfigureUpgradesScroll();
         ApplyBackgroundSprite();
-        ApplyIconSprites();
         RefreshAll();
         if (Application.isPlaying)
         {
+            MetaProgressService.ApplySettings();
             EnsureMusicSource();
             ApplyMusicSettings();
             PlayMenuMusic();
+            WireVolumeSliders();
+            contrastToggle.onValueChanged.AddListener(ApplyContrast);
+            var events = FindAnyObjectByType<EventSystem>();
+            if (events != null) events.firstSelectedGameObject = FindButton(mainPanel.transform, "StartButton").gameObject;
             ShowMain();
         }
     }
 
+#if UNITY_EDITOR
     private void OnValidate()
     {
-        if (!IsMainScene())
+        EditorApplication.delayCall -= RefreshEditorPreview;
+        EditorApplication.delayCall += RefreshEditorPreview;
+    }
+
+    private void RefreshEditorPreview()
+    {
+        if (this == null || Application.isPlaying || !IsMainScene() || !gameObject.scene.isLoaded)
         {
             return;
         }
@@ -86,15 +99,14 @@ public class MainMenuHubController : MonoBehaviour
         TryAssignEditorMusic();
         EnsureLayoutExists();
         CacheReferences();
-        if (layoutCreatedThisPass)
-        {
-            NormalizeExistingLayout();
-        }
+        NormalizeExistingLayout();
         WireButtons();
+        ConfigureUpgradesScroll();
         ApplyBackgroundSprite();
-        ApplyIconSprites();
         RefreshAll();
     }
+
+#endif
 
     private bool IsMainScene()
     {
@@ -117,9 +129,7 @@ public class MainMenuHubController : MonoBehaviour
         }
 
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
+        GameUiStyle.SetupCanvas(scaler);
 
         RectTransform rect = transform as RectTransform;
         if (rect != null)
@@ -127,12 +137,7 @@ public class MainMenuHubController : MonoBehaviour
             rect.localScale = Vector3.one;
         }
 
-        EventSystem eventSystem = FindAnyObjectByType<EventSystem>();
-        if (eventSystem != null)
-        {
-            eventSystem.sendNavigationEvents = false;
-            eventSystem.firstSelectedGameObject = null;
-        }
+        GameUiStyle.EnableMenuInput(FindAnyObjectByType<EventSystem>());
     }
 
     private void EnsureMusicSource()
@@ -146,11 +151,12 @@ public class MainMenuHubController : MonoBehaviour
         musicSource.playOnAwake = false;
         musicSource.loop = true;
         musicSource.spatialBlend = 0f;
+        effectsSource = gameObject.AddComponent<AudioSource>();
+        effectsSource.playOnAwake = false;
     }
 
     private void EnsureLayoutExists()
     {
-        layoutCreatedThisPass = false;
         Transform existingRoot = transform.Find(RootName);
         if (existingRoot != null)
         {
@@ -161,7 +167,6 @@ public class MainMenuHubController : MonoBehaviour
 
         HideLegacyObjects();
         menuRoot = CreateUiObject(RootName, transform);
-        layoutCreatedThisPass = true;
 
         RectTransform rootRect = menuRoot.GetComponent<RectTransform>();
         Stretch(rootRect);
@@ -198,7 +203,6 @@ public class MainMenuHubController : MonoBehaviour
         {
             mainPanel = CreatePanel(menuRoot.transform, "MainPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(620f, 460f), new Color(0f, 0f, 0f, 0f));
             BuildMainPanel(mainPanel.transform);
-            layoutCreatedThisPass = true;
         }
 
         upgradesPanel = FindChild(menuRoot.transform, "UpgradesPanel");
@@ -206,7 +210,6 @@ public class MainMenuHubController : MonoBehaviour
         {
             upgradesPanel = CreateCardPanel(menuRoot.transform, "UpgradesPanel", "UPGRADES", 820f);
             BuildUpgradesPanel(upgradesPanel.transform);
-            layoutCreatedThisPass = true;
         }
         else if (FindText(upgradesPanel.transform, "UpgradesCurrency") == null)
         {
@@ -218,7 +221,6 @@ public class MainMenuHubController : MonoBehaviour
         {
             settingsPanel = CreateCardPanel(menuRoot.transform, "SettingsPanel", "SETTINGS", 760f);
             BuildSettingsPanel(settingsPanel.transform);
-            layoutCreatedThisPass = true;
         }
     }
 
@@ -241,10 +243,11 @@ public class MainMenuHubController : MonoBehaviour
         currencyText = FindText(menuRoot.transform, "Currency");
         upgradesCurrencyText = FindText(upgradesPanel != null ? upgradesPanel.transform : null, "UpgradesCurrency");
         statusText = FindText(settingsPanel != null ? settingsPanel.transform : null, "StatusText");
-        masterSlider = FindSlider(settingsPanel != null ? settingsPanel.transform : null, "MasterSlider");
-        musicSlider = FindSlider(settingsPanel != null ? settingsPanel.transform : null, "MusicSlider");
-        sfxSlider = FindSlider(settingsPanel != null ? settingsPanel.transform : null, "SfxSlider");
-        fullscreenToggle = FindToggle(settingsPanel != null ? settingsPanel.transform : null, "FullscreenToggle");
+        Transform settingsBody = settingsPanel != null ? settingsPanel.transform.Find("Body") : null;
+        masterSlider = FindSlider(settingsBody, "MasterSlider");
+        musicSlider = FindSlider(settingsBody, "MusicSlider");
+        sfxSlider = FindSlider(settingsBody, "SfxSlider");
+        fullscreenToggle = FindToggle(settingsBody, "FullscreenToggle");
 
         CacheShopCards();
     }
@@ -295,11 +298,92 @@ public class MainMenuHubController : MonoBehaviour
             Stretch(rootRect);
         }
 
-        NormalizePanel(mainPanel, new Vector2(620f, 460f));
+        var mainRect = (RectTransform)mainPanel.transform;
+        Stretch(mainRect);
+        mainRect.localScale = Vector3.one;
+        PositionMainPanelInSafeArea();
         NormalizePanel(upgradesPanel, new Vector2(920f, 820f));
         NormalizePanel(settingsPanel, new Vector2(920f, 760f));
         NormalizeUpgradesLayout();
+        var shopHeader = FindText(upgradesPanel.transform, "Header");
+        if (shopHeader != null) shopHeader.text = "Permanent upgrades";
         NormalizeSettingsLayout();
+        GameUiStyle.Surface(mainPanel, Color.clear);
+        GameUiStyle.Surface(settingsPanel, GameUiStyle.Panel);
+        GameUiStyle.Surface(upgradesPanel, GameUiStyle.Panel);
+        Transform shopScroll = upgradesPanel.transform.Find("UpgradesScroll");
+        if (shopScroll != null) shopScroll.GetComponent<Image>().color = Color.clear;
+        TextMeshProUGUI title = FindText(menuRoot.transform, "Title");
+        GameUiStyle.Center(title.rectTransform, new Vector2(0f, 175f), new Vector2(720f, 206f));
+        title.transform.SetAsLastSibling();
+        var titleFont = Resources.Load<TMP_FontAsset>("CemeteryTitle");
+        if (titleFont != null) title.font = titleFont;
+        title.text = "Cemetery<line-height=78%>\nNightmare";
+        title.fontSize = 88f;
+        title.characterSpacing = 1f;
+        title.fontStyle = FontStyles.Normal;
+        title.color = GameUiStyle.Paper;
+        title.raycastTarget = false;
+        PositionMainAction("StartButton", 0f, -18f, 416f, 62f);
+        PositionMainAction("UpgradesButton", 0f, -94f, 416f, 60f);
+        PositionMainAction("SettingsIconButton", 40f, 36f, 176f, 54f);
+        PositionMainAction("QuitIconButton", -40f, 36f, 176f, 54f);
+        foreach (Button button in menuRoot.GetComponentsInChildren<Button>(true))
+        {
+            bool primary = button.name == "StartButton" || button.name == "ApplyButton";
+            GameUiStyle.Action(button, primary, button.name == "StartButton" ? 27f : 22f);
+            if (button.name == "StartButton")
+            {
+                ColorBlock colors = button.colors;
+                colors.normalColor = new Color32(218, 223, 229, 255);
+                colors.highlightedColor = Color.white;
+                colors.selectedColor = Color.white;
+                colors.pressedColor = new Color32(177, 186, 198, 255);
+                button.colors = colors;
+            }
+        }
+        foreach (ShopCardRefs card in shopCards)
+        {
+            GameUiStyle.Surface(card.title.transform.parent.gameObject, GameUiStyle.Card);
+            card.title.color = GameUiStyle.Paper;
+            card.title.fontStyle = FontStyles.Bold;
+            card.description.color = GameUiStyle.Muted;
+            card.status.color = GameUiStyle.Gold;
+        }
+        foreach (Slider slider in settingsPanel.GetComponentsInChildren<Slider>(true))
+        {
+            slider.GetComponent<Image>().color = GameUiStyle.Slate;
+            slider.fillRect.GetComponent<Image>().color = GameUiStyle.Gold;
+            slider.handleRect.GetComponent<Image>().color = GameUiStyle.Paper;
+        }
+    }
+
+    private void PositionMainAction(string name, float x, float y, float width, float height)
+    {
+        RectTransform rect = (RectTransform)mainPanel.transform.Find(name);
+        GameUiStyle.Center(rect, new Vector2(x, y), new Vector2(width, height));
+        rect.GetComponent<Image>().material = null;
+        if (name.EndsWith("IconButton"))
+        {
+            rect.anchorMin = rect.anchorMax = rect.pivot = name == "SettingsIconButton" ? Vector2.zero : Vector2.right;
+            rect.anchoredPosition = new Vector2(x, y);
+            RectTransform icon = rect.Find(name + "_Sprite") as RectTransform;
+            if (icon != null) icon.gameObject.SetActive(false);
+            TextMeshProUGUI label = rect.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (label == null)
+            {
+                label = CreateText(rect, name + "_Label", "", 22f, GameUiStyle.Paper, Vector2.zero, Vector2.one, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
+            }
+            label.gameObject.SetActive(true);
+            label.text = name == "SettingsIconButton" ? "Settings" : "Quit";
+            Stretch(label.rectTransform);
+        }
+        else
+        {
+            var label = rect.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (name == "StartButton") label.text = "Play";
+            Stretch(label.rectTransform);
+        }
     }
 
     private static void NormalizePanel(GameObject panel, Vector2 size)
@@ -339,7 +423,7 @@ public class MainMenuHubController : MonoBehaviour
             scrollRect.anchorMax = new Vector2(1f, 1f);
             scrollRect.pivot = new Vector2(0.5f, 0.5f);
             scrollRect.offsetMin = new Vector2(48f, 132f);
-            scrollRect.offsetMax = new Vector2(-48f, -126f);
+            scrollRect.offsetMax = new Vector2(-48f, -146f);
             scrollRect.localScale = Vector3.one;
         }
 
@@ -349,7 +433,7 @@ public class MainMenuHubController : MonoBehaviour
             currencyRect.anchorMin = new Vector2(0.5f, 1f);
             currencyRect.anchorMax = new Vector2(0.5f, 1f);
             currencyRect.pivot = new Vector2(0.5f, 1f);
-            currencyRect.anchoredPosition = new Vector2(0f, -106f);
+            currencyRect.anchoredPosition = new Vector2(0f, -94f);
             currencyRect.sizeDelta = new Vector2(420f, 34f);
             currencyRect.localScale = Vector3.one;
         }
@@ -362,7 +446,7 @@ public class MainMenuHubController : MonoBehaviour
             backRect.anchorMax = new Vector2(0.5f, 0.5f);
             backRect.pivot = new Vector2(0.5f, 0.5f);
             backRect.anchoredPosition = new Vector2(0f, -panelRect.sizeDelta.y * 0.5f + 56f);
-            backRect.sizeDelta = new Vector2(320f, 92f);
+            backRect.sizeDelta = new Vector2(210f, 58f);
             backRect.localScale = Vector3.one;
         }
 
@@ -372,67 +456,40 @@ public class MainMenuHubController : MonoBehaviour
             return;
         }
 
-        VerticalLayoutGroup layout = content.GetComponent<VerticalLayoutGroup>();
-        if (layout != null)
-        {
-            layout.spacing = 14f;
-            layout.padding = new RectOffset(0, 0, 0, 24);
-            layout.childControlHeight = false;
-            layout.childControlWidth = true;
-            layout.childForceExpandHeight = false;
-            layout.childForceExpandWidth = true;
-        }
-
-        ContentSizeFitter fitter = content.GetComponent<ContentSizeFitter>();
-        if (fitter != null)
-        {
-            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        }
-
+        // Two columns share one scroll surface; keep card order identical to the shop definitions.
+        content.GetComponent<VerticalLayoutGroup>().enabled = false;
+        content.GetComponent<ContentSizeFitter>().enabled = false;
+        var contentRect = (RectTransform)content.transform;
+        const float rowHeight = 178f;
+        contentRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
+            Mathf.CeilToInt(shopCards.Count / 2f) * rowHeight);
         for (int i = 0; i < shopCards.Count; i++)
         {
-            ShopCardRefs card = shopCards[i];
-            if (card.title == null || card.description == null || card.status == null || card.button == null)
-            {
-                continue;
-            }
-
-            RectTransform cardRect = card.title.transform.parent.GetComponent<RectTransform>();
-            if (cardRect != null)
-            {
-                cardRect.sizeDelta = new Vector2(0f, 138f);
-                cardRect.localScale = Vector3.one;
-            }
-
-            RectTransform titleRect = card.title.rectTransform;
-            titleRect.anchorMin = new Vector2(0f, 1f);
-            titleRect.anchorMax = new Vector2(0f, 1f);
-            titleRect.pivot = new Vector2(0f, 1f);
-            titleRect.anchoredPosition = new Vector2(20f, -16f);
-            titleRect.sizeDelta = new Vector2(360f, 34f);
-
-            RectTransform descRect = card.description.rectTransform;
-            descRect.anchorMin = new Vector2(0f, 1f);
-            descRect.anchorMax = new Vector2(1f, 1f);
-            descRect.pivot = new Vector2(0f, 1f);
-            descRect.offsetMin = new Vector2(20f, -96f);
-            descRect.offsetMax = new Vector2(-210f, -52f);
-
-            RectTransform statusRect = card.status.rectTransform;
-            statusRect.anchorMin = new Vector2(0f, 0f);
-            statusRect.anchorMax = new Vector2(1f, 0f);
-            statusRect.pivot = new Vector2(0f, 0f);
-            statusRect.offsetMin = new Vector2(20f, 18f);
-            statusRect.offsetMax = new Vector2(-210f, 46f);
-
-            RectTransform buttonRect = card.button.GetComponent<RectTransform>();
-            buttonRect.anchorMin = new Vector2(1f, 0.5f);
-            buttonRect.anchorMax = new Vector2(1f, 0.5f);
-            buttonRect.pivot = new Vector2(1f, 0.5f);
-            buttonRect.anchoredPosition = new Vector2(-20f, 0f);
-            buttonRect.sizeDelta = new Vector2(170f, 60f);
-            buttonRect.localScale = Vector3.one;
+            var card = shopCards[i];
+            var tile = (RectTransform)card.title.transform.parent;
+            float column = i % 2 == 0 ? .25f : .75f;
+            tile.anchorMin = tile.anchorMax = new Vector2(column, 1f);
+            tile.pivot = new Vector2(.5f, 1f);
+            tile.sizeDelta = new Vector2(394f, 164f);
+            tile.anchoredPosition = new Vector2(0f, -(i / 2) * rowHeight);
+            GameUiStyle.Center(card.title.rectTransform, new Vector2(32f, 48f), new Vector2(277f, 38f));
+            GameUiStyle.Center(card.description.rectTransform, new Vector2(0f, 5f), new Vector2(348f, 44f));
+            GameUiStyle.Center(card.status.rectTransform, new Vector2(-85f, -48f), new Vector2(176f, 42f));
+            GameUiStyle.Center((RectTransform)card.button.transform, new Vector2(94f, -48f), new Vector2(160f, 44f));
+            Stretch(card.buttonLabel.rectTransform);
+            card.title.fontSize = 25f;
+            card.description.fontSize = 20f;
+            card.status.fontSize = 18f;
+            UpgradeEmblem.Symbol symbol = card.definition.Id switch {
+                MetaProgressIds.MetaMaxHp => UpgradeEmblem.Symbol.Heart,
+                MetaProgressIds.MetaMoveSpeed => UpgradeEmblem.Symbol.Boot,
+                MetaProgressIds.MetaPickupRange => UpgradeEmblem.Symbol.Magnet,
+                MetaProgressIds.MetaCooldown => UpgradeEmblem.Symbol.Bolt,
+                MetaProgressIds.MetaWeaponSlot => UpgradeEmblem.Symbol.Quiver,
+                MetaProgressIds.MetaPassiveSlot => UpgradeEmblem.Symbol.Charm,
+                _ => UpgradeEmblem.Symbol.Blade
+            };
+            UpgradeEmblem.Place(tile, symbol, new Vector2(-148f, 48f), 44f);
         }
     }
 
@@ -455,18 +512,24 @@ public class MainMenuHubController : MonoBehaviour
             bodyRect.localScale = Vector3.one;
 
             SetTopAnchored(body, "AudioTitle", new Vector2(0f, 0f), new Vector2(160f, 40f));
-            SetTopAnchored(body, "MasterLabel", new Vector2(0f, -72f), new Vector2(240f, 28f));
-            SetTopAnchored(body, "MasterSlider", new Vector2(0f, -114f), new Vector2(620f, 28f));
-            SetTopAnchored(body, "MusicLabel", new Vector2(0f, -168f), new Vector2(240f, 28f));
-            SetTopAnchored(body, "MusicSlider", new Vector2(0f, -210f), new Vector2(620f, 28f));
-            SetTopAnchored(body, "SfxLabel", new Vector2(0f, -264f), new Vector2(240f, 28f));
-            SetTopAnchored(body, "SfxSlider", new Vector2(0f, -306f), new Vector2(620f, 28f));
-            SetTopAnchored(body, "FullscreenToggle", new Vector2(0f, -376f), new Vector2(360f, 36f));
-            SetBottomCentered(body, "ApplyButton", new Vector2(0f, 56f), new Vector2(320f, 92f));
+            string[] audioRows = { "Master", "Music", "Sfx" };
+            for (int i = 0; i < audioRows.Length; i++)
+            {
+                float y = -76f - 76f * i;
+                SetTopAnchored(body, audioRows[i] + "Label", new Vector2(0f, y), new Vector2(210f, 32f));
+                SetTopAnchored(body, audioRows[i] + "Slider", new Vector2(232f, y), new Vector2(570f, 32f));
+            }
+            contrastToggle = body.Find("ContrastToggle")?.GetComponent<Toggle>()
+                ?? CreateToggleRow(body, "Contrast", "High contrast", Vector2.zero);
+            SetTopAnchored(body, "ContrastToggle", new Vector2(420f, -326f), new Vector2(360f, 40f));
+            foreach (Selectable control in body.GetComponentsInChildren<Selectable>(true))
+                UiSelectionMark.EnableNavigation(control);
+            SetTopAnchored(body, "FullscreenToggle", new Vector2(0f, -326f), new Vector2(360f, 40f));
+            SetBottomCentered(body, "ApplyButton", new Vector2(281f, -122f), new Vector2(240f, 60f));
         }
 
-        SetBottomCentered(settingsPanel.transform, "ResetButton", new Vector2(-210f, 56f), new Vector2(320f, 92f));
-        SetBottomCentered(settingsPanel.transform, "BackButton", new Vector2(210f, 56f), new Vector2(320f, 92f));
+        SetBottomCentered(settingsPanel.transform, "ResetButton", new Vector2(-281f, 48f), new Vector2(240f, 60f));
+        SetBottomCentered(settingsPanel.transform, "BackButton", new Vector2(0f, 48f), new Vector2(240f, 60f));
 
         if (statusText != null && panelRect != null)
         {
@@ -520,7 +583,7 @@ public class MainMenuHubController : MonoBehaviour
         WireButton(mainPanel != null ? mainPanel.transform : null, "SettingsIconButton", OpenSettings);
         WireButton(mainPanel != null ? mainPanel.transform : null, "QuitIconButton", QuitGame);
         WireButton(upgradesPanel != null ? upgradesPanel.transform : null, "BackButton", ShowMain);
-        WireButton(settingsPanel != null ? settingsPanel.transform : null, "BackButton", ShowMain);
+        WireButton(settingsPanel != null ? settingsPanel.transform : null, "BackButton", CloseSettings);
         WireButton(settingsPanel != null ? settingsPanel.transform : null, "ResetButton", ToggleReset);
 
         Transform body = settingsPanel != null ? settingsPanel.transform.Find("Body") : null;
@@ -539,10 +602,38 @@ public class MainMenuHubController : MonoBehaviour
         }
     }
 
-    private void ApplyIconSprites()
+    private void ConfigureUpgradesScroll()
     {
-        ApplyIcon(mainPanel != null ? mainPanel.transform : null, "SettingsIconButton", settingsIconSprite, "⚙");
-        ApplyIcon(mainPanel != null ? mainPanel.transform : null, "QuitIconButton", quitIconSprite, "⏻");
+        ScrollRect scroll = upgradesPanel != null
+            ? upgradesPanel.GetComponentInChildren<ScrollRect>(true)
+            : null;
+        if (scroll != null)
+        {
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.inertia = false;
+        }
+    }
+
+    private void WireVolumeSliders()
+    {
+        foreach (var slider in new[] { masterSlider, musicSlider, sfxSlider })
+        {
+            if (slider != null) slider.onValueChanged.AddListener(value => UpdateVolumeLabel(slider));
+        }
+        if (masterSlider != null)
+            masterSlider.onValueChanged.AddListener(value => AudioListener.volume = value);
+        if (musicSlider != null)
+            musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        if (sfxSlider != null)
+            sfxSlider.onValueChanged.AddListener(PreviewEffectsVolume);
+    }
+
+    private static void UpdateVolumeLabel(Slider slider)
+    {
+        string channel = slider.name.Replace("Slider", "");
+        var label = FindText(slider.transform.parent, channel + "Label");
+        if (label != null) label.text = (channel == "Sfx" ? "SFX" : channel) + "   " + Mathf.RoundToInt(slider.value * 100f) + "%";
     }
 
     private void ApplyBackgroundSprite()
@@ -556,22 +647,21 @@ public class MainMenuHubController : MonoBehaviour
         if (backgroundObject == null)
         {
             backgroundObject = CreateUiObject("Background", menuRoot.transform);
-            backgroundObject.transform.SetSiblingIndex(0);
-            RectTransform backgroundRect = backgroundObject.GetComponent<RectTransform>();
-            Stretch(backgroundRect);
-            backgroundObject.AddComponent<Image>();
         }
 
         Image backgroundImage = backgroundObject.GetComponent<Image>();
         if (backgroundImage == null)
         {
-            backgroundImage = backgroundObject.AddComponent<Image>();
+            backgroundImage = backgroundObject.AddComponent<MenuBackgroundImage>();
         }
 
+        backgroundObject.transform.SetAsFirstSibling();
+        Stretch((RectTransform)backgroundObject.transform);
+        backgroundImage.raycastTarget = false;
         if (backgroundSprite != null)
         {
             backgroundImage.sprite = backgroundSprite;
-            backgroundImage.color = Color.white;
+            backgroundImage.color = new Color(0.74f, 0.72f, 0.70f, 1f);
             backgroundImage.preserveAspect = false;
             backgroundImage.type = Image.Type.Simple;
         }
@@ -597,7 +687,7 @@ public class MainMenuHubController : MonoBehaviour
 
     private void BuildMainPanel(Transform parent)
     {
-        CreateMenuButton(parent, "StartButton", "START", new Vector2(0f, 120f), StartRun, new Vector2(500f, 116f));
+        CreateMenuButton(parent, "StartButton", "Play", new Vector2(0f, 120f), StartRun, new Vector2(500f, 116f));
         CreateMenuButton(parent, "UpgradesButton", "UPGRADES", new Vector2(0f, -24f), OpenUpgrades, new Vector2(500f, 96f));
         CreateIconButton(parent, "SettingsIconButton", settingsIconSprite, "⚙", new Vector2(-84f, 84f), OpenSettings, new Vector2(1f, 0f), 92f);
         CreateIconButton(parent, "QuitIconButton", quitIconSprite, "⏻", new Vector2(84f, 84f), QuitGame, new Vector2(0f, 0f), 92f);
@@ -706,25 +796,76 @@ public class MainMenuHubController : MonoBehaviour
 
     private void ShowMain()
     {
+        SetPanelState(FindChild(menuRoot != null ? menuRoot.transform : null, "Title"), true);
         SetPanelState(mainPanel, true);
         SetPanelState(upgradesPanel, false);
         SetPanelState(settingsPanel, false);
+        GameUiStyle.Focus(mainReturnButton ?? FindButton(mainPanel.transform, "StartButton"));
     }
 
     private void OpenUpgrades()
     {
+        SetPanelState(FindChild(menuRoot != null ? menuRoot.transform : null, "Title"), false);
         SetPanelState(mainPanel, false);
         SetPanelState(upgradesPanel, true);
         SetPanelState(settingsPanel, false);
         RefreshAll();
+        mainReturnButton = FindButton(mainPanel.transform, "UpgradesButton");
+        FocusShop();
+    }
+
+    private void FocusShop()
+    {
+        if (shopCards.Count == 0)
+        {
+            GameUiStyle.Focus(FindButton(upgradesPanel.transform, "BackButton"));
+            return;
+        }
+        var first = shopCards[0].button;
+        GameUiStyle.Focus(first.IsInteractable() ? first : first.transform.parent.GetComponent<Selectable>());
     }
 
     private void OpenSettings()
     {
+        SetPanelState(FindChild(menuRoot != null ? menuRoot.transform : null, "Title"), false);
         SetPanelState(mainPanel, false);
         SetPanelState(upgradesPanel, false);
         SetPanelState(settingsPanel, true);
         RefreshAll();
+        mainReturnButton = FindButton(mainPanel.transform, "SettingsIconButton");
+        GameUiStyle.Focus(masterSlider);
+    }
+
+    private void PositionMainPanelInSafeArea()
+    {
+        if (Screen.width <= 0 || Screen.height <= 0) return;
+        Rect safe = Screen.safeArea;
+        if (safe.width <= 0f || safe.height <= 0f) return;
+        var rect = (RectTransform)mainPanel.transform;
+        Vector2 min = new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height);
+        Vector2 max = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
+        if (rect.anchorMin == min && rect.anchorMax == max) return;
+        rect.anchorMin = min;
+        rect.anchorMax = max;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    private void Update()
+    {
+        if (menuRoot == null) return;
+        if (mainPanel.activeSelf) PositionMainPanelInSafeArea();
+        bool back = Keyboard.current?.escapeKey.wasPressedThisFrame == true
+            || Gamepad.current?.buttonEast.wasPressedThisFrame == true;
+        if (!back) return;
+        if (settingsPanel.activeSelf) CloseSettings();
+        else if (upgradesPanel.activeSelf) ShowMain();
+    }
+
+    private void CloseSettings()
+    {
+        SaveSettings(false);
+        resetArmed = false;
+        ShowMain();
     }
 
     private void SetPanelState(GameObject panel, bool visible)
@@ -773,31 +914,89 @@ public class MainMenuHubController : MonoBehaviour
 
             card.title.text = card.definition.Title;
             card.description.text = card.definition.Description;
-            card.status.text = unlocked
-                ? "Level " + level + "/" + card.definition.MaxLevel + (maxed ? "  MAX" : "  Cost: " + cost)
-                : "Locked";
+            card.status.text = "Rank " + level + " / " + card.definition.MaxLevel;
             card.button.interactable = Application.isPlaying && unlocked && !maxed && MetaProgressService.CanPurchase(card.definition);
-            card.buttonLabel.text = !unlocked ? "LOCKED" : maxed ? "MAX" : "BUY";
+            card.status.fontSize = unlocked ? 18f : 16f;
+            if (!unlocked)
+            {
+                foreach (var achievement in MetaProgressService.GetAchievementDefinitions())
+                    if (System.Array.IndexOf(achievement.RewardUnlockIds, card.definition.Id) >= 0)
+                    {
+                        card.status.text = achievement.Description;
+                        break;
+                    }
+            }
+            int missing = cost - MetaProgressService.Data.totalCurrency;
+            if (unlocked && !maxed && missing > 0) card.status.text = "Need " + missing + " more coins";
+            card.buttonLabel.text = !unlocked ? "Locked" : maxed ? "Max rank" : "Buy · " + cost;
         }
+        ConfigureShopNavigation();
+    }
+
+    private void ConfigureShopNavigation()
+    {
+        if (shopCards.Count == 0) return;
+        var stops = new Selectable[shopCards.Count];
+        for (int i = 0; i < shopCards.Count; i++)
+        {
+            var buy = shopCards[i].button;
+            var tile = buy.transform.parent.gameObject;
+            if (!tile.TryGetComponent(out Selectable reader))
+            {
+                reader = tile.AddComponent<Selectable>();
+                reader.transition = Selectable.Transition.None;
+                UiSelectionMark.EnableNavigation(reader);
+            }
+            reader.enabled = !buy.IsInteractable();
+            stops[i] = reader.enabled ? reader : buy;
+        }
+
+        var back = FindButton(upgradesPanel.transform, "BackButton");
+        for (int i = 0; i < stops.Length; i++)
+        {
+            stops[i].navigation = new Navigation {
+                mode = Navigation.Mode.Explicit,
+                selectOnLeft = i % 2 == 1 ? stops[i - 1] : null,
+                selectOnRight = i % 2 == 0 && i + 1 < stops.Length ? stops[i + 1] : null,
+                selectOnUp = i >= 2 ? stops[i - 2] : null,
+                selectOnDown = i + 2 < stops.Length ? stops[i + 2] : back
+            };
+        }
+        back.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = stops[stops.Length - 1] };
+    }
+
+    private void ApplyContrast(bool enabled)
+    {
+        Color backdrop = enabled ? GameUiStyle.Ink : Color.clear;
+        mainPanel.GetComponent<Image>().color = backdrop;
+        settingsPanel.GetComponent<Image>().color = backdrop;
+        upgradesPanel.GetComponent<Image>().color = backdrop;
+        foreach (var card in shopCards)
+            card.title.transform.parent.GetComponent<Image>().color = enabled ? GameUiStyle.Ink : GameUiStyle.Card;
     }
 
     private void RefreshSettings()
     {
         SettingsData settings = MetaProgressService.GetSettingsCopy();
 
+        contrastToggle.SetIsOnWithoutNotify(settings.highContrast);
+        ApplyContrast(settings.highContrast);
         if (masterSlider != null)
         {
             masterSlider.SetValueWithoutNotify(settings.masterVolume);
+            UpdateVolumeLabel(masterSlider);
         }
 
         if (musicSlider != null)
         {
             musicSlider.SetValueWithoutNotify(settings.musicVolume);
+            UpdateVolumeLabel(musicSlider);
         }
 
         if (sfxSlider != null)
         {
             sfxSlider.SetValueWithoutNotify(settings.sfxVolume);
+            UpdateVolumeLabel(sfxSlider);
         }
 
         if (fullscreenToggle != null)
@@ -834,6 +1033,8 @@ public class MainMenuHubController : MonoBehaviour
         if (MetaProgressService.PurchaseUpgrade(upgradeId))
         {
             RefreshAll();
+            var selected = EventSystem.current?.currentSelectedGameObject;
+            if (selected == null || selected.TryGetComponent(out Button button) && !button.IsInteractable()) FocusShop();
         }
     }
 
@@ -844,13 +1045,40 @@ public class MainMenuHubController : MonoBehaviour
             return;
         }
 
-        MetaProgressService.UpdateSettings(masterSlider.value, musicSlider.value, sfxSlider.value, fullscreenToggle.isOn);
-        ApplyMusicSettings();
+        SaveSettings(true);
         resetArmed = false;
         if (statusText != null)
         {
             statusText.text = "Settings saved.";
         }
+    }
+
+    private void SaveSettings(bool applyDisplayMode)
+    {
+        if (!Application.isPlaying)
+        {
+            return;
+        }
+
+        SettingsData settings = MetaProgressService.GetSettingsCopy();
+        MetaProgressService.UpdateSettings(
+            masterSlider != null ? masterSlider.value : settings.masterVolume,
+            musicSlider != null ? musicSlider.value : settings.musicVolume,
+            sfxSlider != null ? sfxSlider.value : settings.sfxVolume,
+            applyDisplayMode && fullscreenToggle != null ? fullscreenToggle.isOn : settings.fullscreen,
+            contrastToggle.isOn);
+        ApplyMusicSettings();
+    }
+
+    private void PreviewEffectsVolume(float volume)
+    {
+        if (volume <= 0f || Time.unscaledTime < nextVolumePreviewTime)
+        {
+            return;
+        }
+
+        nextVolumePreviewTime = Time.unscaledTime + 0.15f;
+        GameAudio.PlayPickup(effectsSource, volume);
     }
 
     private void ToggleReset()
@@ -876,7 +1104,7 @@ public class MainMenuHubController : MonoBehaviour
         resetArmed = true;
         if (statusText != null)
         {
-            statusText.text = "Press RESET PROGRESS again to confirm.";
+            statusText.text = "Press again to reset progress and settings.";
         }
     }
 
@@ -939,9 +1167,6 @@ public class MainMenuHubController : MonoBehaviour
     private GameObject CreateCardPanel(Transform parent, string name, string title, float height)
     {
         GameObject panel = CreatePanel(parent, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(920f, height), CardColor);
-        Outline outline = panel.AddComponent<Outline>();
-        outline.effectColor = new Color(0.41f, 0.22f, 0.1f, 0.9f);
-        outline.effectDistance = new Vector2(4f, -4f);
 
         CreateText(panel.transform, "Header", title, 40f, TextColor, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -54f), new Vector2(500f, 52f), TextAlignmentOptions.Center);
         return panel;
@@ -1044,9 +1269,6 @@ public class MainMenuHubController : MonoBehaviour
         image.sprite = null;
         image.type = Image.Type.Simple;
 
-        Outline outline = buttonObject.AddComponent<Outline>();
-        outline.effectColor = new Color(0.45f, 0.24f, 0.11f, 0.8f);
-        outline.effectDistance = new Vector2(3f, -3f);
 
         if (iconSprite != null)
         {
@@ -1125,6 +1347,12 @@ public class MainMenuHubController : MonoBehaviour
             musicSource.clip = menuMusicClip;
         }
 
+        var artwork = FindChild(menuRoot != null ? menuRoot.transform : null, "Background");
+        if (artwork != null && artwork.TryGetComponent<MenuBackgroundImage>(out var background))
+        {
+            background.FollowMusic(musicSource);
+        }
+
         if (!musicSource.isPlaying)
         {
             musicSource.Play();
@@ -1133,14 +1361,17 @@ public class MainMenuHubController : MonoBehaviour
 
     private void ApplyMusicSettings()
     {
+        SetMusicVolume(MetaProgressService.GetSettingsCopy().musicVolume);
+    }
+
+    private void SetMusicVolume(float volume)
+    {
         if (musicSource == null)
         {
             return;
         }
 
-        SettingsData settings = MetaProgressService.GetSettingsCopy();
-        musicSource.volume = Mathf.Clamp01(settings.musicVolume);
-        musicSource.mute = settings.musicVolume <= 0.001f;
+        musicSource.volume = Mathf.Clamp01(volume);
     }
 
     private void HideMainMenuCurrency()
@@ -1286,75 +1517,6 @@ public class MainMenuHubController : MonoBehaviour
 
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(action);
-    }
-
-    private void ApplyIcon(Transform parent, string buttonName, Sprite iconSprite, string fallbackGlyph)
-    {
-        GameObject buttonObject = FindChild(parent, buttonName);
-        if (buttonObject == null)
-        {
-            return;
-        }
-
-        Transform spriteTransform = buttonObject.transform.Find(buttonName + "_Sprite");
-        Transform textTransform = buttonObject.transform.Find(buttonName + "_Icon");
-
-        if (iconSprite != null)
-        {
-            if (textTransform != null)
-            {
-                textTransform.gameObject.SetActive(false);
-            }
-
-            Image iconImage;
-            if (spriteTransform == null)
-            {
-                GameObject iconObject = CreateUiObject(buttonName + "_Sprite", buttonObject.transform);
-                RectTransform iconRect = iconObject.GetComponent<RectTransform>();
-                iconRect.anchorMin = new Vector2(0.5f, 0.5f);
-                iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-                iconRect.pivot = new Vector2(0.5f, 0.5f);
-                iconRect.anchoredPosition = Vector2.zero;
-                iconRect.sizeDelta = new Vector2(42f, 42f);
-                iconImage = iconObject.AddComponent<Image>();
-            }
-            else
-            {
-                iconImage = spriteTransform.GetComponent<Image>();
-                if (iconImage == null)
-                {
-                    iconImage = spriteTransform.gameObject.AddComponent<Image>();
-                }
-            }
-
-            iconImage.sprite = iconSprite;
-            iconImage.preserveAspect = true;
-            iconImage.color = TextColor;
-            iconImage.gameObject.SetActive(true);
-        }
-        else
-        {
-            if (spriteTransform != null)
-            {
-                spriteTransform.gameObject.SetActive(false);
-            }
-
-            TextMeshProUGUI iconText;
-            if (textTransform == null)
-            {
-                iconText = CreateText(buttonObject.transform, buttonName + "_Icon", fallbackGlyph, 40f, TextColor, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
-            }
-            else
-            {
-                iconText = textTransform.GetComponent<TextMeshProUGUI>();
-            }
-
-            if (iconText != null)
-            {
-                iconText.text = fallbackGlyph;
-                iconText.gameObject.SetActive(true);
-            }
-        }
     }
 
     private struct ShopCardRefs

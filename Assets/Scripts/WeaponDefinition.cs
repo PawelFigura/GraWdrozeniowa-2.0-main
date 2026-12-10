@@ -110,7 +110,7 @@ public class WeaponDefinition : ScriptableObject
         minCooldown = Mathf.Max(0.05f, minCooldown);
     }
 
-    /// <summary>Wartości 1:1 z poprzednich hardkodów. Używane jako fallback i do generowania assetów.</summary>
+    /// <summary>Domyślny balans używany także do generowania assetów broni.</summary>
     public static WeaponDefinition CreateDefault(WeaponType type)
     {
         WeaponDefinition d = CreateInstance<WeaponDefinition>();
@@ -126,8 +126,8 @@ public class WeaponDefinition : ScriptableObject
                 d.behavior = WeaponBehavior.AimedBurst;
                 d.tint = Color.white;
                 d.usesProjectileCountBonus = true;
-                d.baseDamage = 2f; d.damagePerLevel = 0.7f;
-                d.baseCooldown = 0.6f; d.cooldownPerLevel = -0.02f; d.minCooldown = 0.24f;
+                d.baseDamage = 3f; d.damagePerLevel = 0.8f;
+                d.baseCooldown = 0.72f; d.cooldownPerLevel = -0.04f; d.minCooldown = 0.28f;
                 d.baseProjectiles = 1; d.projectilesPerLevel = 0;
                 d.milestones = new[] { new Milestone { level = 3, extraProjectiles = 1 }, new Milestone { level = 5, extraProjectiles = 1 } };
                 d.basePierce = 0; d.pierceEveryLevels = 0;
@@ -141,10 +141,10 @@ public class WeaponDefinition : ScriptableObject
                 d.behavior = WeaponBehavior.RadialBurst;
                 d.tint = new Color(0.4f, 0.95f, 1f, 1f);
                 d.usesProjectileCountBonus = true;
-                d.baseDamage = 3.25f; d.damagePerLevel = 0.85f;
-                d.baseCooldown = 2.28f; d.cooldownPerLevel = -0.12f; d.minCooldown = 0.7f;
-                d.baseProjectiles = 8; d.projectilesPerLevel = 2;
-                d.milestones = new Milestone[0];
+                d.baseDamage = 2.5f; d.damagePerLevel = 0.9f;
+                d.baseCooldown = 2.55f; d.cooldownPerLevel = -0.14f; d.minCooldown = 0.8f;
+                d.baseProjectiles = 6; d.projectilesPerLevel = 0;
+                d.milestones = new[] { new Milestone { level = 3, extraProjectiles = 2 }, new Milestone { level = 5, extraProjectiles = 2 } };
                 d.basePierce = 0; d.pierceEveryLevels = 0;
                 d.projectileSpeed = 12.5f; d.projectileSize = 0.33f; d.projectileLifetime = 1.2f;
                 break;
@@ -156,8 +156,8 @@ public class WeaponDefinition : ScriptableObject
                 d.behavior = WeaponBehavior.AimedBurst;
                 d.tint = new Color(1f, 0.86f, 0.35f, 1f);
                 d.usesProjectileCountBonus = false;
-                d.baseDamage = 5.5f; d.damagePerLevel = 1.3f;
-                d.baseCooldown = 1.95f; d.cooldownPerLevel = -0.1f; d.minCooldown = 1.1f;
+                d.baseDamage = 5f; d.damagePerLevel = 1.65f;
+                d.baseCooldown = 2.05f; d.cooldownPerLevel = -0.1f; d.minCooldown = 1.05f;
                 d.baseProjectiles = 1; d.projectilesPerLevel = 0;
                 d.milestones = new[] { new Milestone { level = 3, extraProjectiles = 1 }, new Milestone { level = 5, extraProjectiles = 1 } };
                 d.basePierce = 2; d.pierceEveryLevels = 2;
@@ -171,9 +171,9 @@ public class WeaponDefinition : ScriptableObject
                 d.behavior = WeaponBehavior.AuraPulse;
                 d.tint = new Color(0.35f, 0.95f, 0.75f, 0.4f);
                 d.usesProjectileCountBonus = false;
-                d.baseDamage = 2.8f; d.damagePerLevel = 0.8f;
-                d.baseCooldown = 2.96f; d.cooldownPerLevel = -0.14f; d.minCooldown = 1.2f;
-                d.baseArea = 2.2f; d.areaPerLevel = 0.4f;
+                d.baseDamage = 2f; d.damagePerLevel = 1f;
+                d.baseCooldown = 2.5f; d.cooldownPerLevel = -0.16f; d.minCooldown = 1.1f;
+                d.baseArea = 2.75f; d.areaPerLevel = 0.4f;
                 d.milestones = new Milestone[0];
                 break;
 

@@ -18,7 +18,8 @@ public class GameManager : MonoBehaviour
         UpgradeWeapon,
         NewPassive,
         UpgradePassive,
-        StatUpgrade
+        StatUpgrade,
+        EvolveBow
     }
 
     private struct ChoiceOption
@@ -40,16 +41,20 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string mainMenuSceneName = "Main";
     [SerializeField] private float baseLevelXp = 5f;
     [SerializeField] private float levelXpGrowth = 3f;
+    [SerializeField, Min(0f)] private float levelXpAcceleration;
+    [SerializeField, Min(0f)] private float survivalDuration;
+    [SerializeField, Min(0)] private int victoryBonus;
     [SerializeField] private int maxActiveStagePickups = 3;
     [SerializeField] private int chestCurrencyRewardMin = 24;
     [SerializeField] private int chestCurrencyRewardMax = 96;
-    [SerializeField][Range(0f, 1f)] private float enemyDropChance = 0.20f;
-    [SerializeField][Range(0f, 1f)] private float experienceDropWeight = 0.98f;
-    [SerializeField][Range(0f, 1f)] private float magnetDropWeight = 0.03f;
+    [SerializeField, Range(0f, 1f)] private float stagePickupDropChance = 0.025f;
+    [SerializeField, Range(0f, 1f)] private float magnetDropChance = 0.3f;
     [SerializeField] private AudioClip gameplayMusicClip;
 
-    public bool IsOverlayOpen => isGameOver || isLevelUpOpen || isChestRewardOpen || PauseMenu.Instance != null && PauseMenu.Instance.IsPaused;
+    public bool IsRunModalOpen => isGameOver || isLevelUpOpen || isChestRewardOpen;
+    public bool IsOverlayOpen => IsRunModalOpen || PauseMenu.Instance != null && PauseMenu.Instance.IsPaused;
     public float RunTime => runTime;
+    private bool IsTimedRun => survivalDuration > 0f;
 
     private readonly List<ChoiceOption> statDefinitions = new List<ChoiceOption>();
 
@@ -58,6 +63,8 @@ public class GameManager : MonoBehaviour
     private PlayerArsenal playerArsenal;
     private Health playerHealth;
     private AudioSource musicSource;
+    private AudioSource effectsSource;
+    private float nextPickupSoundTime;
     private int score;
     private int level = 1;
     private int pendingLevelUps;
@@ -135,6 +142,7 @@ public class GameManager : MonoBehaviour
 
         ApplyBackgroundSorting();
         hud.Initialize();
+        MetaProgressService.ApplySettings();
         ApplyMusicSettings();
         PlayGameplayMusic();
         RefreshHud();
@@ -148,7 +156,15 @@ public class GameManager : MonoBehaviour
         }
 
         runTime += Time.deltaTime;
-        hud.SetRunTime(runTime);
+        if (IsTimedRun && runTime >= survivalDuration)
+        {
+            runTime = survivalDuration;
+            UpdateRunClock();
+            FinishRun(true);
+            return;
+        }
+
+        UpdateRunClock();
     }
 
     private void OnDestroy()
@@ -170,6 +186,8 @@ public class GameManager : MonoBehaviour
         musicSource.playOnAwake = false;
         musicSource.loop = true;
         musicSource.spatialBlend = 0f;
+        effectsSource = gameObject.AddComponent<AudioSource>();
+        effectsSource.playOnAwake = false;
     }
 
     private Vector3 ResolveDropPosition(Vector3 desired, Vector3 origin)
@@ -204,6 +222,11 @@ public class GameManager : MonoBehaviour
         }
 
         UpdateScoreUI();
+        if (xpReward > 0)
+        {
+            ExperiencePickup.Create(ResolveDropPosition(position, position), xpReward);
+        }
+
         if (dropChest)
         {
             int chestReward = CalculateChestCurrencyReward();
@@ -213,7 +236,7 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        TrySpawnEnemyDrop(position, xpReward);
+        TrySpawnStagePickup(position);
     }
 
     public void AddExperience(int amount)
@@ -224,6 +247,11 @@ public class GameManager : MonoBehaviour
         }
 
         currentXp += amount;
+        if (Time.unscaledTime >= nextPickupSoundTime)
+        {
+            nextPickupSoundTime = Time.unscaledTime + 0.08f;
+            GameAudio.PlayPickup(effectsSource, MetaProgressService.GetSettingsCopy().sfxVolume);
+        }
 
         while (currentXp >= nextLevelXp)
         {
@@ -277,6 +305,11 @@ public class GameManager : MonoBehaviour
 
     public void HandlePlayerDeath()
     {
+        FinishRun(false);
+    }
+
+    private void FinishRun(bool survived)
+    {
         if (isGameOver)
         {
             return;
@@ -286,7 +319,8 @@ public class GameManager : MonoBehaviour
         int reward = 0;
         if (!runRewardGranted)
         {
-            reward = MetaProgressService.RecordCompletedRun(score, level, runTime, chestCount, eliteOrMinibossKills);
+            reward = MetaProgressService.RecordCompletedRun(
+                score, level, runTime, chestCount, eliteOrMinibossKills, survived, survived ? victoryBonus : 0);
             runRewardGranted = true;
         }
 
@@ -314,7 +348,7 @@ public class GameManager : MonoBehaviour
                 keyboardInput.enabled = false;
             }
         }
-        hud.ShowGameOver(score, level, reward);
+        hud.ShowRunResult(score, level, reward, runTime, survived);
     }
 
     public void SelectUpgradeOption(int index)
@@ -352,13 +386,13 @@ public class GameManager : MonoBehaviour
         isLevelUpOpen = true;
         Time.timeScale = 0f;
 
-        string[] labels = new string[currentChoices.Length];
+        var cards = new PlayerHudController.UpgradeCard[currentChoices.Length];
         for (int i = 0; i < currentChoices.Length; i++)
         {
-            labels[i] = BuildChoiceLabel(currentChoices[i]);
+            cards[i] = DescribeChoice(currentChoices[i]);
         }
 
-        hud.ShowLevelUp(labels);
+        hud.ShowLevelUp(cards);
     }
 
     private void SelectUpgrade(int index)
@@ -423,6 +457,9 @@ public class GameManager : MonoBehaviour
             case ChoiceKind.UpgradeWeapon:
                 playerArsenal.AddOrUpgradeWeapon(option.Weapon, option.Stacks);
                 break;
+            case ChoiceKind.EvolveBow:
+                playerArsenal.EvolveBow();
+                break;
             case ChoiceKind.NewPassive:
             case ChoiceKind.UpgradePassive:
                 playerStats.ApplyPassive(option.Passive, option.Stacks);
@@ -442,16 +479,33 @@ public class GameManager : MonoBehaviour
     {
         List<ChoiceOption> pool = BuildChoicePool();
         List<ChoiceOption> result = new List<ChoiceOption>();
-        int count = Mathf.Min(3, pool.Count);
-
-        for (int i = 0; i < count; i++)
+        if (IsTimedRun)
         {
-            int pickedIndex = Random.Range(0, pool.Count);
-            result.Add(pool[pickedIndex]);
-            pool.RemoveAt(pickedIndex);
+            TakeChoice(pool, result, choice => choice.Kind == ChoiceKind.NewWeapon || choice.Kind == ChoiceKind.UpgradeWeapon);
+            TakeChoice(pool, result, choice => choice.Kind == ChoiceKind.NewPassive || choice.Kind == ChoiceKind.UpgradePassive);
+        }
+
+        while (result.Count < 3 && pool.Count > 0)
+        {
+            int index = Random.Range(0, pool.Count);
+            result.Add(pool[index]);
+            pool.RemoveAt(index);
         }
 
         return result.ToArray();
+    }
+
+    private static void TakeChoice(List<ChoiceOption> pool, List<ChoiceOption> result, System.Predicate<ChoiceOption> matches)
+    {
+        List<ChoiceOption> matching = pool.FindAll(matches);
+        if (matching.Count == 0)
+        {
+            return;
+        }
+
+        ChoiceOption choice = matching[Random.Range(0, matching.Count)];
+        result.Add(choice);
+        pool.Remove(choice);
     }
 
     private List<ChoiceOption> BuildChoicePool()
@@ -481,7 +535,9 @@ public class GameManager : MonoBehaviour
                     Kind = ChoiceKind.UpgradeWeapon,
                     Weapon = weapon,
                     Title = PlayerArsenal.GetDisplayName(weapon),
-                    Description = "upgrade current weapon",
+                    Description = IsTimedRun && weapon == WeaponType.Bow && nextRank == PlayerArsenal.GetMaxLevel(weapon)
+                        ? "At max rank, Heavy Draw II unlocks a chest evolution."
+                        : DescribeWeaponRank(weapon, nextRank),
                     NextRank = nextRank,
                     MaxRank = PlayerArsenal.GetMaxLevel(weapon),
                     Stacks = 1
@@ -561,6 +617,17 @@ public class GameManager : MonoBehaviour
             return null;
         }
 
+        if (IsTimedRun && playerArsenal.CanEvolveBow)
+        {
+            return new ChoiceOption
+            {
+                Kind = ChoiceKind.EvolveBow,
+                Title = PlayerArsenal.EvolvedBowName,
+                Description = "Hunter Bow fires an extra arrow and can pierce one enemy.",
+                Stacks = 1
+            };
+        }
+
         List<ChoiceOption> pool = BuildChoicePool();
         if (pool.Count == 0)
         {
@@ -584,7 +651,9 @@ public class GameManager : MonoBehaviour
         {
             ChoiceOption option = reward.Value;
             int finalRank = option.NextRank + option.Stacks - 1;
-            message = option.Title + " [" + finalRank + "/" + option.MaxRank + "]" + (option.Stacks > 1 ? " (+" + option.Stacks + ")" : "") + "\n" + option.Description;
+            message = option.Kind == ChoiceKind.EvolveBow
+                ? option.Title + "\n" + option.Description
+                : option.Title + " [" + finalRank + "/" + option.MaxRank + "]" + (option.Stacks > 1 ? " (+" + option.Stacks + ")" : "") + "\n" + option.Description;
         }
         else
         {
@@ -599,20 +668,9 @@ public class GameManager : MonoBehaviour
         return message;
     }
 
-    private void TrySpawnEnemyDrop(Vector3 position, int xpReward)
+    private void TrySpawnStagePickup(Vector3 position)
     {
-        if (Random.value > enemyDropChance)
-        {
-            return;
-        }
-
-        if (Random.value <= Mathf.Clamp01(experienceDropWeight))
-        {
-            ExperiencePickup.Create(ResolveDropPosition(position, position), Mathf.Max(1, xpReward));
-            return;
-        }
-
-        if (StagePickup.ActiveCount >= maxActiveStagePickups)
+        if (StagePickup.ActiveCount >= maxActiveStagePickups || Random.value >= stagePickupDropChance)
         {
             return;
         }
@@ -629,8 +687,7 @@ public class GameManager : MonoBehaviour
             return StagePickup.PickupType.Heal;
         }
 
-        float magnetChance = Mathf.Clamp01(magnetDropWeight / Mathf.Max(0.001f, 1f - experienceDropWeight));
-        return Random.value < magnetChance ? StagePickup.PickupType.Magnet : StagePickup.PickupType.Heal;
+        return Random.value < magnetDropChance ? StagePickup.PickupType.Magnet : StagePickup.PickupType.Heal;
     }
 
     private int CalculateChestCurrencyReward()
@@ -648,18 +705,51 @@ public class GameManager : MonoBehaviour
         return Mathf.Clamp(Mathf.RoundToInt(normalized * 8f), 0, 8);
     }
 
-    private string BuildChoiceLabel(ChoiceOption option)
+    private static string DescribeWeaponRank(WeaponType weapon, int rank)
     {
-        return option.Title + " [" + option.NextRank + "/" + option.MaxRank + "]\n" + option.Description;
+        WeaponDefinition definition = PlayerArsenal.GetDefinition(weapon);
+        var before = definition.Evaluate(rank - 1);
+        var after = definition.Evaluate(rank);
+        return $"Base damage {before.damage:0.##} to {after.damage:0.##}\nCooldown {after.cooldown:0.##} s";
+    }
+
+    private static PlayerHudController.UpgradeCard DescribeChoice(ChoiceOption option)
+    {
+        bool weapon = option.Kind == ChoiceKind.NewWeapon || option.Kind == ChoiceKind.UpgradeWeapon || option.Kind == ChoiceKind.EvolveBow;
+        bool passive = option.Kind == ChoiceKind.NewPassive || option.Kind == ChoiceKind.UpgradePassive;
+        var symbol = weapon ? option.Weapon switch {
+            WeaponType.Bow => UpgradeEmblem.Symbol.Bow,
+            WeaponType.PierceShot => UpgradeEmblem.Symbol.Quiver,
+            WeaponType.ArcBurst => UpgradeEmblem.Symbol.Bolt,
+            _ => UpgradeEmblem.Symbol.Charm
+        } : passive ? option.Passive switch {
+            PassiveType.HollowHeart => UpgradeEmblem.Symbol.Heart,
+            PassiveType.SwiftBoots => UpgradeEmblem.Symbol.Boot,
+            PassiveType.MagnetCharm => UpgradeEmblem.Symbol.Magnet,
+            PassiveType.QuickHands => UpgradeEmblem.Symbol.Bolt,
+            PassiveType.HeavyDraw => UpgradeEmblem.Symbol.Bow,
+            _ => UpgradeEmblem.Symbol.Charm
+        } : option.Stat switch {
+            SkillUpgrade.MaxHpUp => UpgradeEmblem.Symbol.Heart,
+            SkillUpgrade.MoveSpeedUp => UpgradeEmblem.Symbol.Boot,
+            SkillUpgrade.PickupRangeUp => UpgradeEmblem.Symbol.Magnet,
+            SkillUpgrade.FireRateUp => UpgradeEmblem.Symbol.Bolt,
+            SkillUpgrade.ProjectileCountUp => UpgradeEmblem.Symbol.Quiver,
+            _ => UpgradeEmblem.Symbol.Blade
+        };
+        return new PlayerHudController.UpgradeCard {
+            Category = weapon ? "WEAPON" : passive ? "PASSIVE" : "STAT",
+            Symbol = symbol, Title = option.Title, Description = option.Description,
+            Rank = option.NextRank, MaxRank = option.MaxRank
+        };
     }
 
     private void RefreshHud()
     {
         UpdateScoreUI();
-        ApplyMusicSettings();
         hud.SetLevel(level);
         hud.SetXp(currentXp, nextLevelXp);
-        hud.SetRunTime(runTime);
+        UpdateRunClock();
         hud.SetCoins(runCurrencyCollected);
         hud.SetWeapons(BuildWeaponHudLines());
         hud.SetPassives(BuildPassiveHudLines());
@@ -682,7 +772,7 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < weapons.Count; i++)
         {
             WeaponType weapon = weapons[i];
-            labels[i] = PlayerArsenal.GetDisplayName(weapon) + " Lv." + playerArsenal.GetWeaponLevel(weapon);
+            labels[i] = playerArsenal.GetEquippedDisplayName(weapon) + " Lv." + playerArsenal.GetWeaponLevel(weapon);
         }
 
         return labels;
@@ -728,19 +818,25 @@ public class GameManager : MonoBehaviour
 
     private float CalculateNextLevelXp(int currentLevel)
     {
-        return baseLevelXp + (currentLevel - 1) * levelXpGrowth;
+        int steps = currentLevel - 1;
+        return Mathf.Max(1f, Mathf.Round(baseLevelXp + steps * levelXpGrowth + steps * steps * levelXpAcceleration));
+    }
+
+    private void UpdateRunClock()
+    {
+        hud.SetRunTime(IsTimedRun ? Mathf.Max(0f, survivalDuration - runTime) : runTime, IsTimedRun);
     }
 
     private void BuildStatDefinitions()
     {
         statDefinitions.Clear();
-        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.DamageUp, Title = "Damage Up", Description = "+global weapon damage", MaxRank = 5, Stacks = 1 });
-        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.FireRateUp, Title = "Fire Rate Up", Description = "lower all weapon cooldowns", MaxRank = 5, Stacks = 1 });
-        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.ProjectileSizeUp, Title = "Projectile Size Up", Description = "bigger projectiles and hit feel", MaxRank = 4, Stacks = 1 });
-        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.ProjectileCountUp, Title = "Projectile Count Up", Description = "more projectiles for compatible weapons", MaxRank = 4, Stacks = 1 });
-        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.MoveSpeedUp, Title = "Move Speed Up", Description = "move faster", MaxRank = 5, Stacks = 1 });
-        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.MaxHpUp, Title = "Max HP Up", Description = "+2 max HP and heal 2", MaxRank = 5, Stacks = 1 });
-        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.PickupRangeUp, Title = "Pickup Range Up", Description = "XP pulls from farther away", MaxRank = 4, Stacks = 1 });
+        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.DamageUp, Title = "Damage Up", Description = "+18% base weapon damage.", MaxRank = 5, Stacks = 1 });
+        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.FireRateUp, Title = "Fire Rate Up", Description = "Shortens weapon cooldowns.", MaxRank = 5, Stacks = 1 });
+        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.ProjectileSizeUp, Title = "Projectile Size Up", Description = "+12% base projectile size.", MaxRank = 4, Stacks = 1 });
+        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.ProjectileCountUp, Title = "Projectile Count Up", Description = "+1 projectile for compatible weapons.", MaxRank = 4, Stacks = 1 });
+        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.MoveSpeedUp, Title = "Move Speed Up", Description = "+1.25 movement speed.", MaxRank = 5, Stacks = 1 });
+        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.MaxHpUp, Title = "Max HP Up", Description = "+2 maximum HP. Recover 2 HP.", MaxRank = 5, Stacks = 1 });
+        statDefinitions.Add(new ChoiceOption { Kind = ChoiceKind.StatUpgrade, Stat = SkillUpgrade.PickupRangeUp, Title = "Pickup Range Up", Description = "+1.1 pickup range.", MaxRank = 4, Stacks = 1 });
     }
 
     private static string GetPassiveDisplayName(PassiveType passive)
@@ -769,17 +865,17 @@ public class GameManager : MonoBehaviour
         switch (passive)
         {
             case PassiveType.PowerCore:
-                return "+damage for all weapons";
+                return "+12% base weapon damage.";
             case PassiveType.QuickHands:
-                return "+attack speed for all weapons";
+                return "Shortens weapon cooldowns.";
             case PassiveType.HeavyDraw:
-                return "+projectile size and area";
+                return "+15% projectile size. +8% area.";
             case PassiveType.SwiftBoots:
-                return "+move speed";
+                return "+1.1 movement speed.";
             case PassiveType.HollowHeart:
-                return "+max HP and light regen";
+                return "+3 maximum HP. Recover 0.25 HP per second.";
             case PassiveType.MagnetCharm:
-                return "+pickup range";
+                return "+1.35 pickup range.";
             default:
                 return "passive upgrade";
         }
@@ -845,7 +941,6 @@ public class GameManager : MonoBehaviour
 
         SettingsData settings = MetaProgressService.GetSettingsCopy();
         musicSource.volume = Mathf.Clamp01(settings.musicVolume);
-        musicSource.mute = settings.musicVolume <= 0.001f;
     }
 
     private void ApplyPlayerSorting(GameObject playerObject)

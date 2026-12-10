@@ -18,7 +18,7 @@ public class DamageNumber : MonoBehaviour
     private bool heal;
 
     public bool IsActive { get; private set; }
-    public int TargetId { get; private set; }
+    public EntityId TargetId { get; private set; }
     public float Age => age;
     public float SizeMultiplier { get; private set; }
 
@@ -48,7 +48,7 @@ public class DamageNumber : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    public void Show(int targetId, int value, bool isHeal, Vector3 position, Color tint, float fontSize, float duration, Vector2 travelVector, float sizeMultiplier)
+    public void Show(EntityId targetId, int value, bool isHeal, Vector3 position, Color tint, float fontSize, float duration, Vector2 travelVector, float sizeMultiplier)
     {
         TargetId = targetId;
         amount = value;

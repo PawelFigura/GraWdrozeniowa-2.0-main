@@ -1812,7 +1812,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3254779602812191047, guid: 06e5372184c21d244845b7fcb33695a8, type: 3}
+  m_Sprite: {fileID: 3092096913219158772, guid: 678617b074984777b1469cace1bced86, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8019,6 +8019,7 @@ GameObject:
   - component: {fileID: 1284027701}
   - component: {fileID: 1284027702}
   - component: {fileID: 1284027704}
+  - component: {fileID: 1284027705}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -8189,8 +8190,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12cf6bc3510860844a007e5931a01675, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHp: 5
+  maxHp: 6
   currentHp: 0
+  playerHitGraceSeconds: 0.65
   experienceReward: 1
   dropsChestOnDeath: 0
   elite: 0
@@ -8219,6 +8221,28 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1284027705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284027695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb4bce4d8ae64a64a6755a77064527fe, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsRuntime
+  baseMoveSpeed: 8.5
+  baseCooldownMultiplier: 1
+  baseDamageMultiplier: 1
+  baseProjectileSizeMultiplier: 1
+  baseProjectileCountBonus: 0
+  baseMaxHp: 6
+  basePickupRange: 2.35
+  baseAreaMultiplier: 1
+  maxWeaponSlots: 4
+  maxPassiveSlots: 4
 --- !u!1 &1316770455
 GameObject:
   m_ObjectHideFlags: 0
@@ -13332,15 +13356,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   scoreText: {fileID: 877012239}
   mainMenuSceneName: Main
-  baseLevelXp: 5
-  levelXpGrowth: 3
+  baseLevelXp: 4
+  levelXpGrowth: 2.25
+  levelXpAcceleration: 0.18
+  survivalDuration: 300
+  victoryBonus: 60
   maxActiveStagePickups: 4
   chestCurrencyRewardMin: 24
   chestCurrencyRewardMax: 96
-  enemyDropChance: 0.2
-  experienceDropWeight: 0.98
-  magnetDropWeight: 0.03
-  gameplayMusicClip: {fileID: 0}
+  stagePickupDropChance: 0.035
+  magnetDropChance: 0.22
+  gameplayMusicClip: {fileID: 8300000, guid: aabc2b4e01e58b64c90bb0b585345794, type: 3}
   chestAlsoGivesCurrency: 1
   chestUpgradeStacks: 2
 --- !u!4 &1986919802
@@ -13787,20 +13813,20 @@ MonoBehaviour:
   requireLineOfSight: 1
   pullTowardPlayerIfBlocked: 1
   maxPullTowardPlayer: 8
-  initialSpawnDelay: 2
-  waveInterval: 3.6
-  minimumWaveInterval: 1.8
-  waveIntervalRampPerSecond: 0.03
+  initialSpawnDelay: 1.6
+  waveInterval: 3.2
+  minimumWaveInterval: 1.6
+  waveIntervalRampPerSecond: 0.018
   baseWaveSize: 5
   waveGrowthEvery: 3
   chordSpacing: 3
   spawnMarginFromCamera: 1.5
-  maxAliveEnemies: 36
-  maxWaveSize: 8
-  flankThreatTier: 3
-  flankWaveFactor: 0.4
-  eliteEvery: 7
-  minibossEvery: 5
+  maxAliveEnemies: 56
+  maxWaveSize: 12
+  flankThreatTier: 1
+  flankWaveFactor: 0.5
+  eliteEvery: 14
+  minibossEvery: 9
   variants:
   - shape: 0
     color: {r: 0, g: 0, b: 0, a: 0}
@@ -13817,6 +13843,48 @@ MonoBehaviour:
     hp: 0
     moveSpeed: 0
     scale: 2
+  survivalPhases:
+  - startsAt: 0
+    interval: 3.8
+    waveSize: 4
+    aliveLimit: 18
+    flankSize: 0
+    enemyHp: 3
+    speedMultiplier: 1.25
+    xp: 1
+  - startsAt: 45
+    interval: 3.25
+    waveSize: 5
+    aliveLimit: 28
+    flankSize: 2
+    enemyHp: 4
+    speedMultiplier: 1.35
+    xp: 1
+  - startsAt: 100
+    interval: 2.75
+    waveSize: 7
+    aliveLimit: 42
+    flankSize: 3
+    enemyHp: 6
+    speedMultiplier: 1.48
+    xp: 2
+  - startsAt: 175
+    interval: 2.35
+    waveSize: 9
+    aliveLimit: 56
+    flankSize: 4
+    enemyHp: 8
+    speedMultiplier: 1.6
+    xp: 2
+  - startsAt: 245
+    interval: 1.9
+    waveSize: 11
+    aliveLimit: 72
+    flankSize: 5
+    enemyHp: 10
+    speedMultiplier: 1.75
+    xp: 3
+  minibossInterval: 62
 --- !u!1 &2138015108
 GameObject:
   m_ObjectHideFlags: 0

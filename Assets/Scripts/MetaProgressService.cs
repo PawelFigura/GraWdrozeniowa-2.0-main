@@ -16,12 +16,14 @@ public class SettingsData
     public float musicVolume = 0.85f;
     public float sfxVolume = 0.9f;
     public bool fullscreen = true;
+    public bool highContrast;
 }
 
 [Serializable]
 public class RunSummaryData
 {
     public bool hasData;
+    public bool survived;
     public int kills;
     public int levelReached;
     public float runTimeSeconds;
@@ -300,17 +302,19 @@ public static class MetaProgressService
             masterVolume = source.masterVolume,
             musicVolume = source.musicVolume,
             sfxVolume = source.sfxVolume,
-            fullscreen = source.fullscreen
+            fullscreen = source.fullscreen,
+            highContrast = source.highContrast
         };
     }
 
-    public static void UpdateSettings(float masterVolume, float musicVolume, float sfxVolume, bool fullscreen)
+    public static void UpdateSettings(float masterVolume, float musicVolume, float sfxVolume, bool fullscreen, bool? highContrast = null)
     {
         EnsureLoaded();
         cachedData.settings.masterVolume = Mathf.Clamp01(masterVolume);
         cachedData.settings.musicVolume = Mathf.Clamp01(musicVolume);
         cachedData.settings.sfxVolume = Mathf.Clamp01(sfxVolume);
         cachedData.settings.fullscreen = fullscreen;
+        if (highContrast.HasValue) cachedData.settings.highContrast = highContrast.Value;
         Save();
         ApplySettings();
     }
@@ -318,8 +322,16 @@ public static class MetaProgressService
     public static void ApplySettings()
     {
         EnsureLoaded();
+        if (!Application.isPlaying)
+        {
+            return;
+        }
+
         AudioListener.volume = Mathf.Clamp01(cachedData.settings.masterVolume);
-        Screen.fullScreen = cachedData.settings.fullscreen;
+        if (Screen.fullScreen != cachedData.settings.fullscreen)
+        {
+            Screen.fullScreen = cachedData.settings.fullscreen;
+        }
     }
 
     public static int GetUpgradeLevel(string upgradeId)
@@ -397,17 +409,20 @@ public static class MetaProgressService
         return GetMetricValue(metricType);
     }
 
-    public static int RecordCompletedRun(int kills, int levelReached, float runTimeSeconds, int chestCount, int eliteOrMinibossKills)
+    public static int RecordCompletedRun(
+        int kills, int levelReached, float runTimeSeconds, int chestCount, int eliteOrMinibossKills,
+        bool survived = false, int bonusCurrency = 0)
     {
         EnsureLoaded();
 
-        int reward = CalculateRunReward(kills, levelReached, runTimeSeconds);
+        int reward = CalculateRunReward(kills, levelReached, runTimeSeconds) + Mathf.Max(0, bonusCurrency);
         cachedData.totalCurrency += reward;
         cachedData.lifetimeCurrencyEarned += reward;
 
         cachedData.lastRunSummary = new RunSummaryData
         {
             hasData = true,
+            survived = survived,
             kills = kills,
             levelReached = levelReached,
             runTimeSeconds = runTimeSeconds,

@@ -49,7 +49,8 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.current?.startButton.wasPressedThisFrame == true
+            || isPaused && Gamepad.current?.buttonEast.wasPressedThisFrame == true)
         {
             TogglePause();
         }
@@ -60,14 +61,13 @@ public class PauseMenu : MonoBehaviour
         if (Instance == this)
         {
             Instance = null;
+            Time.timeScale = 1f;
         }
-
-        Time.timeScale = 1f;
     }
 
     public void Pause()
     {
-        if (isGameOver)
+        if (isGameOver || GameManager.Instance != null && GameManager.Instance.IsRunModalOpen)
         {
             return;
         }
@@ -87,7 +87,8 @@ public class PauseMenu : MonoBehaviour
 
     public void TogglePause()
     {
-        if (isGameOver || Time.unscaledTime < pauseInputUnlockTime)
+        if (isGameOver || Time.unscaledTime < pauseInputUnlockTime ||
+            GameManager.Instance != null && GameManager.Instance.IsRunModalOpen)
         {
             return;
         }
@@ -117,7 +118,7 @@ public class PauseMenu : MonoBehaviour
     private void SetPaused(bool paused)
     {
         isPaused = paused;
-        Time.timeScale = paused ? 0f : 1f;
+        Time.timeScale = paused || isGameOver || GameManager.Instance != null && GameManager.Instance.IsRunModalOpen ? 0f : 1f;
 
         if (hud == null)
         {
