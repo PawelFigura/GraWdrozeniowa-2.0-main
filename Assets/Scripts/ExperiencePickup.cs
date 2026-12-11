@@ -1,21 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 [RequireComponent(typeof(CircleCollider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteRenderer))]
 public class ExperiencePickup : MonoBehaviour
 {
-    private const string GemAssetPath = "Assets/Sprites/gem_round_16x16_12f_0d.png";
     private const string PickupSortingLayer = "Default";
 
     public static Sprite[] GlobalSprites;
 
-    private static Sprite cachedFallbackSprite;
-    private static Sprite[] cachedGemFrames;
     private static readonly List<ExperiencePickup> ActivePickups = new List<ExperiencePickup>();
 
     [SerializeField] private int amount = 1;
@@ -30,6 +24,7 @@ public class ExperiencePickup : MonoBehaviour
     private float forcedMagnetSpeed;
     private bool forceVacuum;
     private SpriteRenderer spriteRenderer;
+    private bool collected;
     private float animationTime;
     private int animationFrame;
 
@@ -71,7 +66,7 @@ public class ExperiencePickup : MonoBehaviour
             renderer.color = Color.white;
             renderer.sortingLayerName = PickupSortingLayer;
             renderer.sortingOrder = 0;
-            renderer.sprite = frames.Length > 0 ? frames[0] : GetFallbackSprite();
+            renderer.sprite = frames.Length > 0 ? frames[0] : CemeteryLoot.Frames(CemeteryLoot.Crystal)[0];
         }
     }
 
@@ -98,6 +93,7 @@ public class ExperiencePickup : MonoBehaviour
 
     private void OnEnable()
     {
+        collected = false;
         if (!ActivePickups.Contains(this))
         {
             ActivePickups.Add(this);
@@ -153,10 +149,12 @@ public class ExperiencePickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Player"))
+        if (collected || !collision.CompareTag("Player"))
         {
             return;
         }
+
+        collected = true;
 
         GameManager.Instance?.AddExperience(amount);
         Destroy(gameObject);
@@ -216,7 +214,7 @@ public class ExperiencePickup : MonoBehaviour
             return validGlobal;
         }
 
-        return GetSprites();
+        return CemeteryLoot.Frames(CemeteryLoot.Crystal);
     }
 
     private void UpdateAnimation()
@@ -253,99 +251,11 @@ public class ExperiencePickup : MonoBehaviour
         Sprite[] frames = GetActiveSprites();
         if (frames.Length == 0)
         {
-            spriteRenderer.sprite = GetFallbackSprite();
+            spriteRenderer.sprite = CemeteryLoot.Frames(CemeteryLoot.Crystal)[0];
             return;
         }
 
         animationFrame = Mathf.Clamp(animationFrame, 0, frames.Length - 1);
         spriteRenderer.sprite = frames[animationFrame];
-    }
-
-    private static Sprite[] GetSprites()
-    {
-        if (cachedGemFrames != null)
-        {
-            return cachedGemFrames;
-        }
-
-#if UNITY_EDITOR
-        Object[] subAssets = AssetDatabase.LoadAllAssetRepresentationsAtPath(GemAssetPath);
-        List<Sprite> sprites = new List<Sprite>();
-        for (int i = 0; i < subAssets.Length; i++)
-        {
-            if (subAssets[i] is Sprite sprite)
-            {
-                if (IsValidGemFrame(sprite))
-                {
-                    sprites.Add(sprite);
-                }
-            }
-        }
-
-        if (sprites.Count > 0)
-        {
-            sprites.Sort((a, b) => ExtractFrameIndex(a.name).CompareTo(ExtractFrameIndex(b.name)));
-            cachedGemFrames = sprites.ToArray();
-            return cachedGemFrames;
-        }
-#endif
-
-        cachedGemFrames = new[] { GetFallbackSprite() };
-        return cachedGemFrames;
-    }
-
-    private static bool IsValidGemFrame(Sprite sprite)
-    {
-        Rect rect = sprite.rect;
-        if (rect.width <= 0f || rect.height <= 0f)
-        {
-            return false;
-        }
-
-        float aspect = rect.width / rect.height;
-        return rect.width <= rect.height * 1.35f && aspect >= 0.45f;
-    }
-
-    private static int ExtractFrameIndex(string spriteName)
-    {
-        int underscoreIndex = spriteName.LastIndexOf('_');
-        if (underscoreIndex >= 0 && int.TryParse(spriteName.Substring(underscoreIndex + 1), out int parsed))
-        {
-            return parsed;
-        }
-
-        return 0;
-    }
-
-    private static Sprite GetFallbackSprite()
-    {
-        if (cachedFallbackSprite != null)
-        {
-            return cachedFallbackSprite;
-        }
-
-        const int size = 32;
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        texture.filterMode = FilterMode.Point;
-        Color32[] pixels = new Color32[size * size];
-
-        float center = (size - 1) * 0.5f;
-        float radius = size * 0.28f;
-
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                float dx = x - center;
-                float dy = y - center;
-                bool inside = dx * dx + dy * dy <= radius * radius;
-                pixels[y * size + x] = inside ? new Color32(255, 255, 255, 255) : new Color32(0, 0, 0, 0);
-            }
-        }
-
-        texture.SetPixels32(pixels);
-        texture.Apply();
-        cachedFallbackSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 32f);
-        return cachedFallbackSprite;
     }
 }

@@ -5,12 +5,12 @@ using UnityEngine;
 public class PlayerStatsRuntime : MonoBehaviour
 {
     [Header("Base Stats")]
-    [SerializeField] private float baseMoveSpeed = 16f;
+    [SerializeField] private float baseMoveSpeed = 6.5f;
     [SerializeField] private float baseCooldownMultiplier = 1f;
     [SerializeField] private float baseDamageMultiplier = 1f;
     [SerializeField] private float baseProjectileSizeMultiplier = 1f;
     [SerializeField] private int baseProjectileCountBonus = 0;
-    [SerializeField] private int baseMaxHp = 5;
+    [SerializeField] private int baseMaxHp = 4;
     [SerializeField] private float basePickupRange = 2.5f;
     [SerializeField] private float baseAreaMultiplier = 1f;
     [SerializeField] private int maxWeaponSlots = 4;
@@ -23,7 +23,10 @@ public class PlayerStatsRuntime : MonoBehaviour
     private int currentPassiveSlots;
 
     public float MoveSpeed { get; private set; }
-    public float CooldownMultiplier { get; private set; }
+    public float CooldownMultiplier => Mathf.Max(0.35f, baseCooldownMultiplier - metaCooldownReduction
+        - GetStatRank(SkillUpgrade.FireRateUp) * 0.08f - GetPassiveRank(PassiveType.QuickHands) * 0.07f);
+    private float metaCooldownReduction;
+    public int BonusRerolls { get; private set; }
     public float DamageMultiplier { get; private set; }
     public float ProjectileSizeMultiplier { get; private set; }
     public int ProjectileCountBonus { get; private set; }
@@ -67,7 +70,8 @@ public class PlayerStatsRuntime : MonoBehaviour
     public void ResetToBaseStats()
     {
         MoveSpeed = baseMoveSpeed;
-        CooldownMultiplier = baseCooldownMultiplier;
+        metaCooldownReduction = 0f;
+        BonusRerolls = 0;
         DamageMultiplier = baseDamageMultiplier;
         ProjectileSizeMultiplier = baseProjectileSizeMultiplier;
         ProjectileCountBonus = baseProjectileCountBonus;
@@ -111,10 +115,10 @@ public class PlayerStatsRuntime : MonoBehaviour
                 PickupRange += level * 0.75f;
                 break;
             case MetaProgressIds.MetaCooldown:
-                CooldownMultiplier = Mathf.Max(0.55f, CooldownMultiplier - level * 0.05f);
+                metaCooldownReduction += level * 0.05f;
                 break;
             case MetaProgressIds.MetaWeaponSlot:
-                currentWeaponSlots = Mathf.Min(8, currentWeaponSlots + level);
+                BonusRerolls += level;
                 break;
             case MetaProgressIds.MetaPassiveSlot:
                 currentPassiveSlots = Mathf.Min(8, currentPassiveSlots + level);
@@ -176,7 +180,7 @@ public class PlayerStatsRuntime : MonoBehaviour
                     DamageMultiplier += 0.18f;
                     break;
                 case SkillUpgrade.FireRateUp:
-                    CooldownMultiplier = Mathf.Max(0.45f, CooldownMultiplier - 0.08f);
+                    // The rank above feeds the shared cooldown calculation.
                     break;
                 case SkillUpgrade.ProjectileSizeUp:
                     ProjectileSizeMultiplier += 0.12f;
@@ -215,7 +219,7 @@ public class PlayerStatsRuntime : MonoBehaviour
                     DamageMultiplier += 0.12f;
                     break;
                 case PassiveType.QuickHands:
-                    CooldownMultiplier = Mathf.Max(0.35f, CooldownMultiplier - 0.07f);
+                    // The rank above feeds the shared cooldown calculation.
                     break;
                 case PassiveType.HeavyDraw:
                     ProjectileSizeMultiplier += 0.15f;

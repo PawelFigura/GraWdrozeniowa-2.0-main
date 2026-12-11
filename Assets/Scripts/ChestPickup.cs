@@ -1,21 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 [RequireComponent(typeof(BoxCollider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(SpriteRenderer))]
 public class ChestPickup : MonoBehaviour
 {
-    private const string ChestAssetPath = "Assets/Sprites/RPG Chests.png";
     private const string PickupSortingLayer = "Default";
 
     public static Sprite[] GlobalSprites;
 
-    private static Sprite cachedFallbackSprite;
-    private static Sprite[][] cachedChestFrames;
 
     [Header("Chest")]
     [SerializeField] private int currencyReward;
@@ -31,6 +25,7 @@ public class ChestPickup : MonoBehaviour
     [SerializeField] private Sprite[] inspectorSprites;
 
     private SpriteRenderer spriteRenderer;
+    private bool collected;
     private Vector3 basePosition;
     private Vector3 baseScale;
     private float motionPhase;
@@ -91,6 +86,7 @@ public class ChestPickup : MonoBehaviour
 
     private void OnEnable()
     {
+        collected = false;
         if (spriteRenderer == null)
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -164,10 +160,12 @@ public class ChestPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Player"))
+        if (collected || !collision.CompareTag("Player"))
         {
             return;
         }
+
+        collected = true;
 
         GameManager.Instance?.OpenChestReward(currencyReward);
         Destroy(gameObject);
@@ -215,7 +213,7 @@ public class ChestPickup : MonoBehaviour
             return validGlobal;
         }
 
-        return GetChestFrames(tier);
+        return CemeteryLoot.Frames(CemeteryLoot.Chest + Mathf.Clamp(tier, 0, 8));
     }
 
     private void ApplyFrame()
@@ -236,99 +234,11 @@ public class ChestPickup : MonoBehaviour
         Sprite[] frames = GetActiveFrames(chestTier);
         if (frames.Length == 0)
         {
-            spriteRenderer.sprite = GetFallbackSprite();
+            spriteRenderer.sprite = CemeteryLoot.Frames(CemeteryLoot.Chest)[0];
             return;
         }
 
         animationFrame = Mathf.Clamp(animationFrame, 0, frames.Length - 1);
-        spriteRenderer.sprite = frames[animationFrame] != null ? frames[animationFrame] : GetFallbackSprite();
-    }
-
-    private static Sprite[] GetChestFrames(int tier)
-    {
-        if (cachedChestFrames == null)
-        {
-            cachedChestFrames = new Sprite[9][];
-#if UNITY_EDITOR
-            Object[] subAssets = AssetDatabase.LoadAllAssetRepresentationsAtPath(ChestAssetPath);
-            Sprite[] sprites = ExtractAndSortSprites(subAssets);
-            if (sprites.Length >= 36)
-            {
-                for (int column = 0; column < 9; column++)
-                {
-                    cachedChestFrames[column] = new[]
-                    {
-                        sprites[column],
-                        sprites[column + 9],
-                        sprites[column + 18],
-                        sprites[column + 27]
-                    };
-                }
-            }
-#endif
-        }
-
-        if (cachedChestFrames == null || tier < 0 || tier >= cachedChestFrames.Length || cachedChestFrames[tier] == null)
-        {
-            return new[] { GetFallbackSprite() };
-        }
-
-        return cachedChestFrames[tier];
-    }
-
-    private static Sprite[] ExtractAndSortSprites(Object[] subAssets)
-    {
-        List<Sprite> sprites = new List<Sprite>();
-        for (int i = 0; i < subAssets.Length; i++)
-        {
-            if (subAssets[i] is Sprite sprite)
-            {
-                sprites.Add(sprite);
-            }
-        }
-
-        sprites.Sort((a, b) => ExtractIndex(a.name).CompareTo(ExtractIndex(b.name)));
-        return sprites.ToArray();
-    }
-
-    private static int ExtractIndex(string spriteName)
-    {
-        int underscoreIndex = spriteName.LastIndexOf('_');
-        if (underscoreIndex >= 0 && int.TryParse(spriteName.Substring(underscoreIndex + 1), out int parsed))
-        {
-            return parsed;
-        }
-
-        return 0;
-    }
-
-    private static Sprite GetFallbackSprite()
-    {
-        if (cachedFallbackSprite != null)
-        {
-            return cachedFallbackSprite;
-        }
-
-        const int size = 32;
-        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        texture.filterMode = FilterMode.Point;
-        Color32[] pixels = new Color32[size * size];
-
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                bool inside = x >= 5 && x <= 26 && y >= 7 && y <= 24;
-                bool lockArea = inside && x >= 14 && x <= 17 && y >= 11 && y <= 16;
-                pixels[y * size + x] = inside
-                    ? (lockArea ? new Color32(250, 195, 55, 255) : new Color32(140, 88, 36, 255))
-                    : new Color32(0, 0, 0, 0);
-            }
-        }
-
-        texture.SetPixels32(pixels);
-        texture.Apply();
-        cachedFallbackSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 32f);
-        return cachedFallbackSprite;
+        spriteRenderer.sprite = frames[animationFrame] != null ? frames[animationFrame] : CemeteryLoot.Frames(CemeteryLoot.Chest)[0];
     }
 }

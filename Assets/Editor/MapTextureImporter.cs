@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEditor.AssetImporters;
 using UnityEngine;
 
-[ScriptedImporter(4, "maptexture")]
+[ScriptedImporter(5, "maptexture")]
 public sealed class MapTextureImporter : ScriptedImporter
 {
     private const int Scale = 2;
@@ -44,7 +44,7 @@ public sealed class MapTextureImporter : ScriptedImporter
         var texture = new Texture2D(sourceWidth * Scale, sourceHeight * Scale, TextureFormat.RGBA32, false)
         {
             name = mapName,
-            filterMode = FilterMode.Bilinear,
+            filterMode = FilterMode.Point,
             wrapMode = TextureWrapMode.Clamp
         };
         texture.SetPixels(Resample(original, sourceWidth, sourceHeight));
@@ -124,3 +124,4 @@ public sealed class MapTextureImporter : ScriptedImporter
         return result;
     }
 }
+

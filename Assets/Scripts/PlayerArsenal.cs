@@ -52,7 +52,6 @@ public class PlayerArsenal : MonoBehaviour
     private readonly Collider2D[] aimHits = new Collider2D[64];
     private readonly Collider2D[] auraHits = new Collider2D[128];
     private readonly HashSet<Health> auraVictims = new HashSet<Health>();
-    private readonly HashSet<EntityId> playerIgnoredProjectiles = new HashSet<EntityId>();
     private readonly Dictionary<WeaponType, WeaponState> weapons = new Dictionary<WeaponType, WeaponState>();
     private readonly List<WeaponType> weaponOrder = new List<WeaponType>();
 
@@ -187,26 +186,81 @@ public class PlayerArsenal : MonoBehaviour
         return HasWeapon(weapon) && GetWeaponLevel(weapon) < GetMaxLevel(weapon);
     }
 
-    public bool CanEvolveBow =>
-        playerStats != null && playerStats.GetPassiveRank(PassiveType.HeavyDraw) >= 2 &&
-        weapons.TryGetValue(WeaponType.Bow, out WeaponState bow) && bow.Level >= bow.Def.MaxLevel && !bow.Evolved;
+    public bool CanEvolveBow => CanEvolve(WeaponType.Bow);
 
-    public void EvolveBow()
+    public static PassiveType EvolutionPassive(WeaponType weapon) => weapon switch
     {
-        if (!CanEvolveBow)
-        {
-            return;
-        }
+        WeaponType.Bow => PassiveType.HeavyDraw,
+        WeaponType.ArcBurst => PassiveType.QuickHands,
+        WeaponType.PierceShot => PassiveType.PowerCore,
+        _ => PassiveType.HollowHeart
+    };
 
-        weapons[WeaponType.Bow].Evolved = true;
+    public static string EvolutionName(WeaponType weapon) => weapon switch
+    {
+        WeaponType.Bow => EvolvedBowName,
+        WeaponType.ArcBurst => "Storm Quiver",
+        WeaponType.PierceShot => "Gravebreaker",
+        _ => "Soul Sanctuary"
+    };
+
+    public static string EvolutionDescription(WeaponType weapon) => weapon switch
+    {
+        WeaponType.Bow => "+1 arrow. +1 pierce.",
+        WeaponType.ArcBurst => "+6 radial bolts. +1 pierce. +20% damage.",
+        WeaponType.PierceShot => "+4 pierce. +50% damage. +20% shot size.",
+        _ => "+35% radius. +50% damage. 20% shorter cooldown."
+    };
+
+    public bool CanEvolve(WeaponType weapon) =>
+        playerStats != null && playerStats.GetPassiveRank(EvolutionPassive(weapon)) >= 2 &&
+        weapons.TryGetValue(weapon, out WeaponState state) &&
+        state.Level >= state.Def.MaxLevel && !state.Evolved;
+
+    public bool IsEvolved(WeaponType weapon) =>
+        weapons.TryGetValue(weapon, out WeaponState state) && state.Evolved;
+
+    public bool EvolveWeapon(WeaponType weapon)
+    {
+        if (!CanEvolve(weapon)) return false;
+        weapons[weapon].Evolved = true;
         WeaponsChanged?.Invoke();
+        return true;
     }
 
-    public string GetEquippedDisplayName(WeaponType weapon)
+    public void EvolveBow() => EvolveWeapon(WeaponType.Bow);
+
+    public string GetEquippedDisplayName(WeaponType weapon) =>
+        IsEvolved(weapon) ? EvolutionName(weapon) : GetDisplayName(weapon);
+
+    public WeaponLevelStats GetEquippedStats(WeaponType weapon)
     {
-        return weapons.TryGetValue(weapon, out WeaponState state) && state.Evolved
-            ? EvolvedBowName
-            : GetDisplayName(weapon);
+        if (!weapons.TryGetValue(weapon, out WeaponState state)) return default;
+        WeaponLevelStats stats = state.Def.Evaluate(state.Level);
+        if (!state.Evolved) return stats;
+        switch (weapon)
+        {
+            case WeaponType.Bow:
+                stats.projectiles++;
+                stats.pierce++;
+                break;
+            case WeaponType.ArcBurst:
+                stats.projectiles += 6;
+                stats.pierce++;
+                stats.damage *= 1.2f;
+                break;
+            case WeaponType.PierceShot:
+                stats.pierce += 4;
+                stats.damage *= 1.5f;
+                stats.size *= 1.2f;
+                break;
+            case WeaponType.AuraPulse:
+                stats.area *= 1.35f;
+                stats.damage *= 1.5f;
+                stats.cooldown *= 0.8f;
+                break;
+        }
+        return stats;
     }
 
     public bool AddOrUpgradeWeapon(WeaponType weapon, int levels = 1)
@@ -305,12 +359,7 @@ public class PlayerArsenal : MonoBehaviour
         }
 
         WeaponDefinition def = state.Def;
-        WeaponLevelStats s = def.Evaluate(state.Level);
-        if (state.Evolved)
-        {
-            s.projectiles++;
-            s.pierce++;
-        }
+        WeaponLevelStats s = GetEquippedStats(state.Type);
 
         int count = s.projectiles + (def.UsesProjectileCountBonus ? playerStats.ProjectileCountBonus : 0);
 
@@ -333,7 +382,7 @@ public class PlayerArsenal : MonoBehaviour
     private void FireRadial(WeaponState state)
     {
         WeaponDefinition def = state.Def;
-        WeaponLevelStats s = def.Evaluate(state.Level);
+        WeaponLevelStats s = GetEquippedStats(state.Type);
         int count = Mathf.Max(1, s.projectiles + (def.UsesProjectileCountBonus ? playerStats.ProjectileCountBonus : 0));
         float damage = s.damage * playerStats.DamageMultiplier;
         float scale = s.size * playerStats.ProjectileSizeMultiplier;
@@ -354,7 +403,7 @@ public class PlayerArsenal : MonoBehaviour
     private void FireAura(WeaponState state)
     {
         WeaponDefinition def = state.Def;
-        WeaponLevelStats s = def.Evaluate(state.Level);
+        WeaponLevelStats s = GetEquippedStats(state.Type);
         float radius = s.area * playerStats.AreaMultiplier;
         float damage = s.damage * playerStats.DamageMultiplier;
 
@@ -445,7 +494,7 @@ public class PlayerArsenal : MonoBehaviour
             return;
         }
 
-        if (playerCollider != null && playerIgnoredProjectiles.Add(projectile.GetEntityId()))
+        if (playerCollider != null)
         {
             Collider2D projectileCollider = projectile.GetComponent<Collider2D>();
             if (projectileCollider != null)

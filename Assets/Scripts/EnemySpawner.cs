@@ -57,7 +57,7 @@ public class EnemySpawner : MonoBehaviour
     public int baseWaveSize = 4;
     public int waveGrowthEvery = 4;
     public float chordSpacing = 1.2f;
-    public float spawnMarginFromCamera = 1.5f;
+    public float spawnMarginFromCamera = 3.5f;
     public int maxAliveEnemies = 36;
     public int maxWaveSize = 8;
     public int flankThreatTier = 3;
@@ -82,6 +82,7 @@ public class EnemySpawner : MonoBehaviour
     {
         // wspólna maska dla EnemyFollow (ślizg po ścianach) i dropów w GameManagerze
         SpawnPointValidator.ObstacleMask = obstacleLayers;
+        if (GetComponent<BossDirector>() == null) gameObject.AddComponent<BossDirector>();
     }
 
     private void OnValidate()
@@ -178,9 +179,9 @@ public class EnemySpawner : MonoBehaviour
         }
 
         int side = ChooseSpawnSide();
-        bool isMinibossWave = phase.HasValue
+        bool isMinibossWave = BossDirector.Instance == null && (phase.HasValue
             ? minibossInterval > 0f && elapsedTime >= nextMinibossTime
-            : minibossEvery > 0 && waveIndex % minibossEvery == 0;
+            : minibossEvery > 0 && waveIndex % minibossEvery == 0);
         bool spawnedMinibossThisWave = false;
         bool spawnedEliteThisWave = false;
 
@@ -236,6 +237,7 @@ public class EnemySpawner : MonoBehaviour
         GameObject randomPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
         GameObject spawnedEnemy = Instantiate(randomPrefab, finalPosition, Quaternion.identity);
         spawnedEnemy.tag = "Enemy";
+        spawnedEnemy.layer = LayerMask.NameToLayer("Enemy");
         spawnCount++;
 
         SpriteRenderer[] spriteRenderers = spawnedEnemy.GetComponentsInChildren<SpriteRenderer>(true);
@@ -317,29 +319,74 @@ public class EnemySpawner : MonoBehaviour
             Destroy(variant);
         }
 
+        string species = randomPrefab.name.ToLowerInvariant();
+        bool flies = species.Contains("nietoperz");
+        float height = flies ? 1.5f : species.Contains("wilk") ? 1.8f : species.Contains("ghul") ? 2.2f : 2.6f;
+        height *= rank == EnemyRank.Miniboss ? 1.35f : rank == EnemyRank.Elite ? 1.12f : 1f;
+        EnemyMotion motion = spawnedEnemy.AddComponent<EnemyMotion>();
+        motion.Configure(height, flies);
+        Physics2D.SyncTransforms();
         return true;
     }
 
-    private bool TryResolveSpawnPoint(Vector2 desired, out Vector2 result)
+    public bool TryFindBossSpawnPoint(out Vector2 position)
     {
-        if (!SpawnPointValidator.HasMask)
+        Vector2 desired = player != null ? (Vector2)player.position : Vector2.zero;
+        return TryResolveSpawnPoint(desired, 6.5f, 1.2f, out position);
+    }
+
+    private bool TryResolveSpawnPoint(Vector2 desired, out Vector2 result) =>
+        TryResolveSpawnPoint(desired, 3.5f, 0.7f, out result);
+
+    private bool TryResolveSpawnPoint(Vector2 desired, float minimumMargin, float minimumClearance, out Vector2 result)
+    {
+        Camera camera = Camera.main;
+        Vector2 center = GetCameraCenter(camera);
+        float halfWidth = GetCameraHalfWidth(camera);
+        float halfHeight = GetCameraHalfHeight(camera);
+        float margin = Mathf.Max(minimumMargin, spawnMarginFromCamera);
+        float clearance = Mathf.Max(minimumClearance, spawnClearanceRadius);
+        Vector2 target = player != null ? (Vector2)player.position : center;
+        int enemyMask = LayerMask.GetMask("Enemy");
+
+        bool Valid(Vector2 candidate)
+        {
+            if (Mathf.Abs(candidate.x) + clearance >= arenaHalfWidth ||
+                Mathf.Abs(candidate.y) + clearance >= arenaHalfHeight) return false;
+            Vector2 delta = candidate - center;
+            if (Mathf.Abs(delta.x) < halfWidth + margin - 0.1f &&
+                Mathf.Abs(delta.y) < halfHeight + margin - 0.1f) return false;
+            if (Vector2.Distance(candidate, target) < 8f) return false;
+            if (!SpawnPointValidator.IsFree(candidate, clearance) ||
+                Physics2D.OverlapCircle(candidate, clearance, enemyMask) != null) return false;
+            return !requireLineOfSight || SpawnPointValidator.HasLineOfSight(target, candidate);
+        }
+
+        // Test the wave's planned position, then try the full perimeter if it is blocked.
+        if (Valid(desired))
         {
             result = desired;
             return true;
         }
-
-        Vector2 target = player != null ? (Vector2)player.position : desired;
-        return SpawnPointValidator.TryFindFreePoint(
-            desired,
-            target,
-            spawnClearanceRadius,
-            maxSpawnAttempts,
-            spawnJitterRadius,
-            requireLineOfSight,
-            pullTowardPlayerIfBlocked,
-            maxPullTowardPlayer,
-            new Vector2(arenaHalfWidth, arenaHalfHeight),
-            out result);
+        int attempts = Mathf.Max(16, maxSpawnAttempts * 4);
+        for (int i = 0; i < attempts; i++)
+        {
+            int side = i % 4;
+            float x = center.x + Random.Range(-halfWidth, halfWidth);
+            float y = center.y + Random.Range(-halfHeight, halfHeight);
+            Vector2 candidate = side switch
+            {
+                0 => new Vector2(x, center.y + halfHeight + margin),
+                1 => new Vector2(x, center.y - halfHeight - margin),
+                2 => new Vector2(center.x - halfWidth - margin, y),
+                _ => new Vector2(center.x + halfWidth + margin, y)
+            };
+            if (!Valid(candidate)) continue;
+            result = candidate;
+            return true;
+        }
+        result = desired;
+        return false;
     }
 
     private void SpawnFlankWave(int waveSize, int mainSide, SurvivalPhase? phase)

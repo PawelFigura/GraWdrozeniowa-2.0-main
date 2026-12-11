@@ -37,6 +37,7 @@ public class EnemyFollow : MonoBehaviour
     public float separationStrength = 0.9f;
 
     private Transform player;
+    private Collider2D playerCollider;
     private Rigidbody2D rb;
 
     private Vector2 knockbackVelocity;
@@ -123,6 +124,7 @@ public class EnemyFollow : MonoBehaviour
     public void SetTarget(Transform target)
     {
         player = target;
+        playerCollider = target != null ? target.GetComponent<Collider2D>() : null;
     }
 
     private void FixedUpdate()
@@ -159,7 +161,8 @@ public class EnemyFollow : MonoBehaviour
             return;
         }
 
-        Vector2 toPlayer = (Vector2)player.position - pos;
+        Vector2 targetPosition = playerCollider != null ? (Vector2)playerCollider.bounds.center : (Vector2)player.position;
+        Vector2 toPlayer = targetPosition - pos;
         Vector2 baseDir = toPlayer.sqrMagnitude > 0.0001f ? toPlayer.normalized : Vector2.zero;
 
         Vector2 desired = avoidWalls ? SlideAlongWall(pos, baseDir) : baseDir;
@@ -414,7 +417,7 @@ public class EnemyFollow : MonoBehaviour
         GameObject foundPlayer = GameObject.FindGameObjectWithTag("Player");
         if (foundPlayer != null)
         {
-            player = foundPlayer.transform;
+            SetTarget(foundPlayer.transform);
         }
     }
 

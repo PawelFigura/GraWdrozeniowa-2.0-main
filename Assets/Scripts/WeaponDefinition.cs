@@ -131,7 +131,7 @@ public class WeaponDefinition : ScriptableObject
                 d.baseProjectiles = 1; d.projectilesPerLevel = 0;
                 d.milestones = new[] { new Milestone { level = 3, extraProjectiles = 1 }, new Milestone { level = 5, extraProjectiles = 1 } };
                 d.basePierce = 0; d.pierceEveryLevels = 0;
-                d.projectileSpeed = 13.5f; d.projectileSize = 0.45f; d.projectileLifetime = 2f;
+                d.projectileSpeed = 13.5f; d.projectileSize = 0.24f; d.projectileLifetime = 2f;
                 break;
 
             case WeaponType.ArcBurst:
@@ -146,7 +146,7 @@ public class WeaponDefinition : ScriptableObject
                 d.baseProjectiles = 6; d.projectilesPerLevel = 0;
                 d.milestones = new[] { new Milestone { level = 3, extraProjectiles = 2 }, new Milestone { level = 5, extraProjectiles = 2 } };
                 d.basePierce = 0; d.pierceEveryLevels = 0;
-                d.projectileSpeed = 12.5f; d.projectileSize = 0.33f; d.projectileLifetime = 1.2f;
+                d.projectileSpeed = 12.5f; d.projectileSize = 0.20f; d.projectileLifetime = 1.2f;
                 break;
 
             case WeaponType.PierceShot:
@@ -161,7 +161,7 @@ public class WeaponDefinition : ScriptableObject
                 d.baseProjectiles = 1; d.projectilesPerLevel = 0;
                 d.milestones = new[] { new Milestone { level = 3, extraProjectiles = 1 }, new Milestone { level = 5, extraProjectiles = 1 } };
                 d.basePierce = 2; d.pierceEveryLevels = 2;
-                d.projectileSpeed = 22f; d.projectileSize = 0.38f; d.projectileLifetime = 2.7f;
+                d.projectileSpeed = 22f; d.projectileSize = 0.26f; d.projectileLifetime = 2.7f;
                 break;
 
             case WeaponType.AuraPulse:

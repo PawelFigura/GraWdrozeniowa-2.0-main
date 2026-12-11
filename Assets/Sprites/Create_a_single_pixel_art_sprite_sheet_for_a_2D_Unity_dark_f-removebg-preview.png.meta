@@ -192,7 +192,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -205,7 +205,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -220,10 +220,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 300
-        width: 71
-        height: 51
+        x: 10
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -242,10 +242,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_1
       rect:
         serializedVersion: 2
-        x: 95
-        y: 300
-        width: 71
-        height: 58
+        x: 202
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -264,10 +264,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_2
       rect:
         serializedVersion: 2
-        x: 176
-        y: 300
-        width: 73
-        height: 59
+        x: 394
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -286,10 +286,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_3
       rect:
         serializedVersion: 2
-        x: 259
-        y: 299
-        width: 73
-        height: 51
+        x: 586
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -308,10 +308,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_4
       rect:
         serializedVersion: 2
-        x: 346
-        y: 300
-        width: 72
-        height: 51
+        x: 778
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -330,10 +330,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_5
       rect:
         serializedVersion: 2
-        x: 431
-        y: 300
-        width: 72
-        height: 60
+        x: 970
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -352,10 +352,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_6
       rect:
         serializedVersion: 2
-        x: 514
-        y: 301
-        width: 73
-        height: 55
+        x: 1162
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -374,10 +374,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_7
       rect:
         serializedVersion: 2
-        x: 597
-        y: 300
-        width: 71
-        height: 51
+        x: 1354
+        y: 776
+        width: 171
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -396,10 +396,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_8
       rect:
         serializedVersion: 2
-        x: 7
-        y: 232
-        width: 67
-        height: 48
+        x: 6
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -418,10 +418,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_9
       rect:
         serializedVersion: 2
-        x: 94
-        y: 232
-        width: 65
-        height: 48
+        x: 198
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -440,10 +440,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_10
       rect:
         serializedVersion: 2
-        x: 175
-        y: 232
-        width: 66
-        height: 47
+        x: 390
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -462,10 +462,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_11
       rect:
         serializedVersion: 2
-        x: 263
-        y: 232
-        width: 62
-        height: 49
+        x: 582
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -484,10 +484,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_12
       rect:
         serializedVersion: 2
-        x: 343
-        y: 231
-        width: 66
-        height: 48
+        x: 774
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -506,10 +506,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_13
       rect:
         serializedVersion: 2
-        x: 430
-        y: 231
-        width: 65
-        height: 49
+        x: 966
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -528,10 +528,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_14
       rect:
         serializedVersion: 2
-        x: 514
-        y: 232
-        width: 62
-        height: 49
+        x: 1158
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -550,10 +550,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_15
       rect:
         serializedVersion: 2
-        x: 595
-        y: 232
-        width: 64
-        height: 47
+        x: 1350
+        y: 584
+        width: 180
+        height: 175
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -572,10 +572,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_16
       rect:
         serializedVersion: 2
-        x: 21
-        y: 149
-        width: 52
-        height: 70
+        x: 19
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -594,10 +594,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_17
       rect:
         serializedVersion: 2
-        x: 108
-        y: 149
-        width: 50
-        height: 69
+        x: 211
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -616,10 +616,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_18
       rect:
         serializedVersion: 2
-        x: 189
-        y: 149
-        width: 52
-        height: 69
+        x: 403
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -638,10 +638,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_19
       rect:
         serializedVersion: 2
-        x: 277
-        y: 149
-        width: 51
-        height: 70
+        x: 595
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -660,10 +660,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_20
       rect:
         serializedVersion: 2
-        x: 358
-        y: 149
-        width: 50
-        height: 69
+        x: 787
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -682,10 +682,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_21
       rect:
         serializedVersion: 2
-        x: 440
-        y: 149
-        width: 51
-        height: 70
+        x: 979
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -704,10 +704,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_22
       rect:
         serializedVersion: 2
-        x: 525
-        y: 149
-        width: 51
-        height: 70
+        x: 1171
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -726,10 +726,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_23
       rect:
         serializedVersion: 2
-        x: 609
-        y: 148
-        width: 50
-        height: 70
+        x: 1363
+        y: 392
+        width: 153
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -749,9 +749,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 6
-        y: 82
-        width: 78
-        height: 44
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -770,10 +770,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_25
       rect:
         serializedVersion: 2
-        x: 89
-        y: 82
-        width: 79
-        height: 44
+        x: 198
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -792,10 +792,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_26
       rect:
         serializedVersion: 2
-        x: 175
-        y: 82
-        width: 79
-        height: 44
+        x: 390
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -814,10 +814,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_27
       rect:
         serializedVersion: 2
-        x: 259
-        y: 82
-        width: 79
-        height: 44
+        x: 582
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -836,10 +836,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_28
       rect:
         serializedVersion: 2
-        x: 341
-        y: 82
-        width: 78
-        height: 44
+        x: 774
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -858,10 +858,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_29
       rect:
         serializedVersion: 2
-        x: 423
-        y: 82
-        width: 80
-        height: 44
+        x: 966
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -880,10 +880,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_30
       rect:
         serializedVersion: 2
-        x: 508
-        y: 82
-        width: 79
-        height: 44
+        x: 1158
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -902,10 +902,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_31
       rect:
         serializedVersion: 2
-        x: 591
-        y: 82
-        width: 79
-        height: 44
+        x: 1350
+        y: 200
+        width: 180
+        height: 155
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -924,10 +924,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_32
       rect:
         serializedVersion: 2
-        x: 26
-        y: 2
-        width: 45
-        height: 70
+        x: 25
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -946,10 +946,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_33
       rect:
         serializedVersion: 2
-        x: 109
-        y: 2
-        width: 44
-        height: 70
+        x: 217
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -968,10 +968,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_34
       rect:
         serializedVersion: 2
-        x: 195
-        y: 2
-        width: 45
-        height: 70
+        x: 409
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -990,10 +990,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_35
       rect:
         serializedVersion: 2
-        x: 279
-        y: 2
-        width: 45
-        height: 70
+        x: 601
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1012,10 +1012,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_36
       rect:
         serializedVersion: 2
-        x: 359
-        y: 2
-        width: 45
-        height: 70
+        x: 793
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1034,10 +1034,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_37
       rect:
         serializedVersion: 2
-        x: 444
-        y: 2
-        width: 45
-        height: 70
+        x: 985
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1056,10 +1056,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_38
       rect:
         serializedVersion: 2
-        x: 527
-        y: 2
-        width: 46
-        height: 71
+        x: 1177
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1078,10 +1078,10 @@ TextureImporter:
       name: Create_a_single_pixel_art_sprite_sheet_for_a_2D_Unity_dark_f-removebg-preview_39
       rect:
         serializedVersion: 2
-        x: 611
-        y: 2
-        width: 45
-        height: 70
+        x: 1369
+        y: 8
+        width: 142
+        height: 176
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

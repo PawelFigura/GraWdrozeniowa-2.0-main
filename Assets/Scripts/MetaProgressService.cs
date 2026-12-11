@@ -155,8 +155,8 @@ public static class MetaProgressService
         new ShopUpgradeDefinition
         {
             Id = MetaProgressIds.MetaWeaponSlot,
-            Title = "Weapon Rack",
-            Description = "+1 weapon slot per rank.",
+            Title = "Second Chance",
+            Description = "Unlock card rerolls. +1 use per run per rank.",
             MaxLevel = 2,
             BaseCost = 65,
             CostStep = 45,
@@ -264,7 +264,18 @@ public static class MetaProgressService
         loaded = true;
         if (PlayerPrefs.HasKey(SaveKey))
         {
-            cachedData = JsonUtility.FromJson<MetaProgressData>(PlayerPrefs.GetString(SaveKey));
+            string saved = PlayerPrefs.GetString(SaveKey);
+            try
+            {
+                cachedData = JsonUtility.FromJson<MetaProgressData>(saved);
+            }
+            catch (ArgumentException)
+            {
+                PlayerPrefs.SetString(SaveKey + ".CorruptBackup", saved);
+                PlayerPrefs.Save();
+                cachedData = null;
+                Debug.LogWarning("The progress save could not be read. Its original content was kept in MetaProgressData.CorruptBackup.");
+            }
         }
 
         if (cachedData == null)
@@ -411,7 +422,7 @@ public static class MetaProgressService
 
     public static int RecordCompletedRun(
         int kills, int levelReached, float runTimeSeconds, int chestCount, int eliteOrMinibossKills,
-        bool survived = false, int bonusCurrency = 0)
+        bool survived = false, int bonusCurrency = 0, int collectedCurrency = 0)
     {
         EnsureLoaded();
 
@@ -428,7 +439,7 @@ public static class MetaProgressService
             runTimeSeconds = runTimeSeconds,
             chestCount = chestCount,
             eliteOrMinibossKills = eliteOrMinibossKills,
-            currencyEarned = reward
+            currencyEarned = reward + Mathf.Max(0, collectedCurrency)
         };
 
         UpdateRunMetric(AchievementMetricType.TotalRuns, GetMetricValue(AchievementMetricType.TotalRuns) + 1);

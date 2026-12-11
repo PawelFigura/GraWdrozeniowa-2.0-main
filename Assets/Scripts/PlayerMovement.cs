@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     public GameObject bulletPrefab;
-    public float visualScale = 0.5f;
+    public float visualScale = 0.38f;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        transform.localScale = new Vector3(visualScale, visualScale, 1f);
         animator = GetComponent<Animator>();
         playerStats = GetComponent<PlayerStatsRuntime>();
 
